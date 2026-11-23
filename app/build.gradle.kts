@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.moroccotrip.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.moroccotrip.app"
@@ -33,6 +33,7 @@ android {
 
 dependencies {
 
+    implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

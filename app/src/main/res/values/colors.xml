@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="primary_deep_blue">#163A5F</color>
+    <color name="primary_light">#E8F1F8</color>
+    <color name="morocco_terracotta">#D97745</color>
+    <color name="background_light">#F7F8FA</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="main_text">#17202A</color>
+    <color name="secondary_text">#667085</color>
+    <color name="border_gray">#E5E7EB</color>
+    <color name="success_green">#2E8B68</color>
+    <color name="rating_star">#F9B72A</color>
+    <color name="error_red">#D64545</color>
 </resources>

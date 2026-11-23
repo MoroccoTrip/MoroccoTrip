@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">MoroccoTrip</string>
+    <string name="welcome_brand_name">MoroccoTrip</string>
+    <string name="welcome_hero_content_desc">Morocco landscape</string>
+    <string name="welcome_headline">A little wonder.\nA whole new journey.</string>
+    <string name="welcome_subtitle">Discover Morocco. Plan your journey.\nTravel smarter.</string>
+    <string name="welcome_btn_get_started">Get Started</string>
+    <string name="welcome_btn_sign_in">Sign In</string>
+    <string name="welcome_explore_guest">Explore Morocco as a guest →</string>
+
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to save your trips and discover more.</string>
+    <string name="login_banner_desc">Marrakech Jemaa el-Fna sunset</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_email_hint">you@example.com</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_hint">••••••••</string>
+    <string name="login_show">Show</string>
+    <string name="login_hide">Hide</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_btn_login">Login</string>
+    <string name="login_btn_guest">Continue as guest</string>
+    <string name="login_new_here">New here? </string>
+    <string name="login_create_account">Create an account</string>
+
+    <string name="register_title">Your journey starts here</string>
+    <string name="register_subtitle">Create an account to travel your way.</string>
+    <string name="label_full_name">Full name</string>
+    <string name="hint_full_name">Your full name</string>
+    <string name="hint_register_email">you@example.com</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="password_rules">Use 8+ characters, a number and a symbol.</string>
+    <string name="terms_text">By continuing, you agree to our Terms\nand Privacy Policy.</string>
+    <string name="btn_create_account">Create account</string>
+    <string name="already_have_account">Already have an account?</string>
+    <string name="error_name_required">Full name is required</string>
+    <string name="error_password_rules">Use 8+ characters, a number and a symbol</string>
+    <string name="error_passwords_mismatch">Passwords do not match</string>
 </resources>
