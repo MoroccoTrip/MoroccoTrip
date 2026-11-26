@@ -45,6 +45,19 @@
             android:name=".HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".trips.TripActivityDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".trips.AddExpenseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".assistant.AiAssistantActivity"
+            android:exported="false" />
+        <activity
+            android:name=".reviews.RatePlaceActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
