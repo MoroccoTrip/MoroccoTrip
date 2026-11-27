@@ -1,5 +1,6 @@
 package com.moroccotrip.app.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
+import com.moroccotrip.app.HomeActivity;
 import com.moroccotrip.app.R;
 
 public class LoginActivity extends AppCompatActivity {
@@ -45,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        // 4. Bouton Login
+        // 4. Bouton Login -> Home
         btnLogin.setOnClickListener(v -> {
             String email = champEmail.getText().toString().trim();
             String password = champPassword.getText().toString().trim();
@@ -54,25 +56,29 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Please fill in email and password", Toast.LENGTH_SHORT).show();
             } else {
                 Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, HomeActivity.class);
+                intent.putExtra("isGuest", false);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
             }
         });
 
-        // 5. Bouton Forgot password?
-        btnForgotPassword.setOnClickListener(v -> {
-            // Plus tard : ouvrir ForgotPasswordActivity avec Intent
-            Toast.makeText(this, "Forgot password", Toast.LENGTH_SHORT).show();
-        });
+        // 5. Bouton Forgot password? -> ForgotPasswordActivity
+        btnForgotPassword.setOnClickListener(v ->
+                startActivity(new Intent(this, ForgotPasswordActivity.class))
+        );
 
-        // 6. Bouton Continue as guest
+        // 6. Bouton Continue as guest -> Home (invité)
         btnGuest.setOnClickListener(v -> {
-            // Plus tard : ouvrir HomeActivity avec Intent
-            Toast.makeText(this, "Continue as guest", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, HomeActivity.class);
+            intent.putExtra("isGuest", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
         });
 
-        // 7. Bouton Create an account
-        btnCreateAccount.setOnClickListener(v -> {
-            // Plus tard : ouvrir RegisterActivity avec Intent
-            Toast.makeText(this, "Create an account", Toast.LENGTH_SHORT).show();
-        });
+        // 7. Bouton Create an account -> RegisterActivity
+        btnCreateAccount.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class))
+        );
     }
 }

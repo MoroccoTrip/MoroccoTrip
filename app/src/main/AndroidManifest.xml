@@ -18,15 +18,8 @@
 
         <activity
             android:name=".HomeActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-        </activity>
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".MainActivity"
@@ -38,7 +31,14 @@
         <activity
             android:name=".auth.WelcomeActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
 
         <activity
             android:name=".auth.LoginActivity"
@@ -102,7 +102,18 @@
             android:exported="false" />
 
 
+        <!-- ==================== RECOMMENDATIONS ==================== -->
+
+        <activity
+            android:name=".recommendations.RecommendationsActivity"
+            android:exported="false" />
+
+
         <!-- ==================== TRIP ==================== -->
+
+        <activity
+            android:name=".trips.MyTripsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".trip.CreateTripActivity"
@@ -114,6 +125,9 @@
 
         <activity
             android:name=".trips.TripActivityDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".trips.ExpensesActivity"
             android:exported="false" />
         <activity
             android:name=".trips.AddExpenseActivity"

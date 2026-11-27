@@ -1,4 +1,7 @@
 package com.moroccotrip.app.recommendations;
+
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.moroccotrip.app.R;
+import com.moroccotrip.app.trips.MyTripsActivity;
 
 import java.util.List;
 
@@ -41,11 +45,16 @@ public class RecommendationAdapter extends RecyclerView.Adapter<RecommendationAd
         holder.tvReason.setText(item.getReason());
         holder.tvPrice.setText(item.getPrice());
 
-        holder.btnAddToTrip.setOnClickListener(v -> Toast.makeText(
-                v.getContext(),
-                item.getTitle() + " added to trip",
-                Toast.LENGTH_SHORT
-        ).show());
+        // Add to Trip button: shows a message, then opens the My Trips page
+        holder.btnAddToTrip.setOnClickListener(v -> {
+            Context context = v.getContext();
+            Toast.makeText(
+                    context,
+                    item.getTitle() + " added to trip",
+                    Toast.LENGTH_SHORT
+            ).show();
+            context.startActivity(new Intent(context, MyTripsActivity.class));
+        });
     }
 
     @Override

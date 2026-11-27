@@ -23,14 +23,17 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         MaterialButton btnSendReset = findViewById(R.id.btnSendResetLink);
         MaterialButton btnBackToLogin = findViewById(R.id.btnBackToLogin);
 
+        // Fleche de retour : ouvre la page de connexion
         if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
+            btnBack.setOnClickListener(v -> goToLogin());
         }
 
+        // Bouton pour revenir a la page de connexion
         if (btnBackToLogin != null) {
-            btnBackToLogin.setOnClickListener(v -> finish());
+            btnBackToLogin.setOnClickListener(v -> goToLogin());
         }
 
+        // Bouton Send reset link : ouvre la page Reset Password
         if (btnSendReset != null) {
             btnSendReset.setOnClickListener(v -> {
                 String email = etEmail != null ? etEmail.getText().toString().trim() : "";
@@ -44,5 +47,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
                 startActivity(new Intent(ForgotPasswordActivity.this, ResetPasswordActivity.class));
             });
         }
+    }
+
+    // Ouvre la page de connexion
+    private void goToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 }

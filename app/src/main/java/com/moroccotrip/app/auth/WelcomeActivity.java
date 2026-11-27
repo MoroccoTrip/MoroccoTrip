@@ -1,10 +1,11 @@
 package com.moroccotrip.app.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
+import com.moroccotrip.app.HomeActivity;
 import com.moroccotrip.app.R;
 
 public class WelcomeActivity extends AppCompatActivity {
@@ -18,16 +19,22 @@ public class WelcomeActivity extends AppCompatActivity {
         MaterialButton btnSignIn = findViewById(R.id.btnSignIn);
         TextView tvExploreGuest = findViewById(R.id.tvExploreGuest);
 
+        // Bouton Get Started : ouvre la page Register
         btnGetStarted.setOnClickListener(v ->
-                Toast.makeText(this, "Navigation vers Register", Toast.LENGTH_SHORT).show()
+                startActivity(new Intent(this, RegisterActivity.class))
         );
 
+        // Bouton Sign In : ouvre la page de connexion
         btnSignIn.setOnClickListener(v ->
-                Toast.makeText(this, "Navigation vers Login", Toast.LENGTH_SHORT).show()
+                startActivity(new Intent(this, LoginActivity.class))
         );
 
-        tvExploreGuest.setOnClickListener(v ->
-                Toast.makeText(this, "Navigation vers Home (Invité)", Toast.LENGTH_SHORT).show()
-        );
+        // Lien Explore as a guest : ouvre la page Home en mode invite
+        tvExploreGuest.setOnClickListener(v -> {
+            Intent intent = new Intent(this, HomeActivity.class);
+            intent.putExtra("isGuest", true);
+            startActivity(intent);
+            finish();
+        });
     }
 }

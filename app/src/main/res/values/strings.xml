@@ -40,4 +40,25 @@
     <string name="place_location_category">%1$s · %2$s</string>
     <string name="rated_stars_format">Rated %1$d of 5 stars</string>
     <string name="review_submitted_format">Review submitted (%1$d/5)</string>
+
+    <string name="expenses_back">Back</string>
+    <string name="expenses_title">Expenses</string>
+    <string name="expenses_subtitle_default">5 Days in Marrakech · 15–20 Nov</string>
+    <string name="expenses_budget_title_default">3,000 DH trip budget</string>
+    <string name="expenses_spent_default">1,250 DH</string>
+    <string name="expenses_spent_label">Spent</string>
+    <string name="expenses_remaining_default">1,750 DH</string>
+    <string name="expenses_remaining_label">Remaining</string>
+    <string name="expenses_by_category">By category</string>
+    <string name="expenses_cat_accommodation">Accommodation</string>
+    <string name="expenses_cat_activities">Activities</string>
+    <string name="expenses_cat_food">Food</string>
+    <string name="expenses_cat_transport">Transport</string>
+    <string name="expenses_cat_other">Other</string>
+    <string name="expenses_amount_700">700 DH</string>
+    <string name="expenses_amount_330">330 DH</string>
+    <string name="expenses_amount_120">120 DH</string>
+    <string name="expenses_amount_100">100 DH</string>
+    <string name="expenses_amount_0">0 DH</string>
+    <string name="expenses_add_button">+ Add Expense</string>
 </resources>

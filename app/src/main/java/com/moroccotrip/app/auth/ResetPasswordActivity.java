@@ -28,8 +28,15 @@ public class ResetPasswordActivity extends AppCompatActivity {
         MaterialButton btnResetPassword = findViewById(R.id.btnResetPassword);
         MaterialButton btnBackToLoginFromReset = findViewById(R.id.btnBackToLoginFromReset);
 
-        btnBackReset.setOnClickListener(v -> finish());
+        // Fleche de retour : ouvre la page Forgot Password
+        btnBackReset.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ForgotPasswordActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
 
+        // Bouton pour revenir a la page de connexion
         btnBackToLoginFromReset.setOnClickListener(v -> {
             Intent intent = new Intent(this, LoginActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -47,6 +54,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
             togglePasswordVisibility(etConfirmNewPassword, tvToggleConfirmPassword, isConfirmPasswordVisible);
         });
 
+        // Bouton Reset password : apres verification, ouvre la page de connexion
         btnResetPassword.setOnClickListener(v -> {
             String newPass = etNewPassword.getText().toString();
             String confirmPass = etConfirmNewPassword.getText().toString();
@@ -62,6 +70,11 @@ public class ResetPasswordActivity extends AppCompatActivity {
                 etConfirmNewPassword.requestFocus();
             } else {
                 Toast.makeText(this, "Password updated successfully", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(this, LoginActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
             }
         });
     }
@@ -69,10 +82,10 @@ public class ResetPasswordActivity extends AppCompatActivity {
     private void togglePasswordVisibility(EditText editText, TextView toggleText, boolean visible) {
         if (visible) {
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-            toggleText.setText("Hide");
+            toggleText.setText(R.string.login_hide);
         } else {
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-            toggleText.setText("Show");
+            toggleText.setText(R.string.login_show);
         }
         editText.setSelection(editText.getText().length());
     }
