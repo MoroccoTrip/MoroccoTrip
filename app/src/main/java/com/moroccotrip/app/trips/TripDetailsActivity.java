@@ -1,127 +1,130 @@
 package com.moroccotrip.app.trips;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
+
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ProgressBar;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.moroccotrip.app.R;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.moroccotrip.app.trip.TripActivityDetailsActivity;
+import com.moroccotrip.app.trip.TripRepository;
+import com.moroccotrip.app.trip.model.Trip;
+import com.moroccotrip.app.trip.model.TripActivity;
+import com.moroccotrip.app.trip.model.TripDay;
 
 public class TripDetailsActivity extends AppCompatActivity {
 
-    private TextView tvDaySectionTitle;
-    private RecyclerView rvDayActivities;
-    private MaterialButton[] dayButtons;
-    private String destination;
+    private Trip trip;
+    private LinearLayout activityContainer;
+    private LinearLayout dayContainer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_trip_details);
 
-        String tripName = getIntent().getStringExtra("TRIP_NAME");
-        destination = getIntent().getStringExtra("DESTINATION");
-        String dates = getIntent().getStringExtra("DATES");
-        int totalBudget = getIntent().getIntExtra("BUDGET", 3000);
-        int spentBudget = getIntent().getIntExtra("SPENT", 1250);
+        trip = TripRepository.getCurrentTrip();
 
-        if (tripName == null || tripName.isEmpty()) tripName = "5 Days in Marrakech";
-        if (destination == null || destination.isEmpty()) destination = "Marrakech";
-        if (dates == null || dates.isEmpty()) dates = "15–20 Nov 2026";
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
 
+        ((TextView) findViewById(R.id.tripTitle)).setText(trip.getName());
+        ((TextView) findViewById(R.id.tripSubtitle))
+                .setText(trip.getDestination() + " · " + trip.getStartDate() + "–" + trip.getEndDate());
 
-        TextView tvTitle = findViewById(R.id.tvTripDetailTitle);
-        TextView tvMeta = findViewById(R.id.tvTripDetailMeta);
-        TextView tvTotalBudget = findViewById(R.id.tvTotalBudget);
-        TextView tvSpentAmount = findViewById(R.id.tvSpentAmount);
-        TextView tvRemainingAmount = findViewById(R.id.tvRemainingAmount);
-        ProgressBar pbBudget = findViewById(R.id.pbBudgetProgress);
+        ((TextView) findViewById(R.id.budgetValue))
+                .setText(String.format("%,d DH", trip.getBudget()));
+        ((TextView) findViewById(R.id.spentValue))
+                .setText(String.format("%,d DH", trip.getSpent()));
+        ((TextView) findViewById(R.id.remainingValue))
+                .setText(String.format("%,d DH", trip.getRemaining()));
 
-        int remaining = Math.max(0, totalBudget - spentBudget);
-        int progressPercent = totalBudget > 0 ? (spentBudget * 100) / totalBudget : 0;
+        activityContainer = findViewById(R.id.activityContainer);
+        dayContainer = findViewById(R.id.dayContainer);
 
-        tvTitle.setText(tripName);
-        tvMeta.setText(destination + " · " + dates);
-        tvTotalBudget.setText(totalBudget + " DH trip budget");
-        tvSpentAmount.setText(spentBudget + " DH");
-        tvRemainingAmount.setText(remaining + " DH");
-        pbBudget.setProgress(progressPercent);
-
-
-        tvDaySectionTitle = findViewById(R.id.tvDaySectionTitle);
-        rvDayActivities = findViewById(R.id.rvDayActivities);
-        rvDayActivities.setLayoutManager(new LinearLayoutManager(this));
-
-        dayButtons = new MaterialButton[]{
-                findViewById(R.id.btnDay1),
-                findViewById(R.id.btnDay2),
-                findViewById(R.id.btnDay3),
-                findViewById(R.id.btnDay4),
-                findViewById(R.id.btnDay5)
-        };
-
-        for (int i = 0; i < dayButtons.length; i++) {
-            final int dayNumber = i + 1;
-            dayButtons[i].setOnClickListener(v -> selectDay(dayNumber));
-        }
-
-        findViewById(R.id.tvExpensesLink).setOnClickListener(v ->
-                Toast.makeText(this, "Opening Expenses", Toast.LENGTH_SHORT).show());
-
-        // Charger Day 1 par défaut
-        selectDay(1);
+        buildDayButtons();
+        showDay(trip.getDays().get(0));
     }
 
-    private void selectDay(int day) {
-        // Mettre à jour la couleur des boutons Day 1..5
-        for (int i = 0; i < dayButtons.length; i++) {
-            boolean isSelected = (i + 1 == day);
-            dayButtons[i].setBackgroundTintList(ColorStateList.valueOf(
-                    isSelected ? Color.parseColor("#102A43") : Color.parseColor("#FFFFFF")
+    private void buildDayButtons() {
+        dayContainer.removeAllViews();
+
+        for (int i = 0; i < trip.getDays().size(); i++) {
+            TripDay day = trip.getDays().get(i);
+
+            TextView button = new TextView(this);
+            button.setText("Day " + day.getDayNumber());
+            button.setGravity(View.TEXT_ALIGNMENT_CENTER);
+            button.setGravity(android.view.Gravity.CENTER);
+            button.setTextSize(12);
+            button.setTextColor(getColor(
+                    i == 0 ? R.color.white : R.color.primary
             ));
-            dayButtons[i].setTextColor(
-                    isSelected ? Color.parseColor("#FFFFFF") : Color.parseColor("#334E68")
+            button.setBackgroundResource(
+                    i == 0 ? R.drawable.bg_day_selected : R.drawable.bg_day
             );
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    dp(40), dp(36)
+            );
+            lp.setMargins(0, 0, dp(8), 0);
+            button.setLayoutParams(lp);
+
+            final int index = i;
+            button.setOnClickListener(v -> {
+                for (int j = 0; j < dayContainer.getChildCount(); j++) {
+                    TextView child = (TextView) dayContainer.getChildAt(j);
+                    child.setTextColor(getColor(j == index ? R.color.white : R.color.primary));
+                    child.setBackgroundResource(
+                            j == index ? R.drawable.bg_day_selected : R.drawable.bg_day
+                    );
+                }
+                showDay(day);
+            });
+
+            dayContainer.addView(button);
         }
+    }
 
+    private void showDay(TripDay day) {
+        ((TextView) findViewById(R.id.dayTitle))
+                .setText("Day " + day.getDayNumber() + " · " + day.getTitle());
 
-        List<ItineraryActivityItem> list = new ArrayList<>();
-        if (day == 1) {
-            tvDaySectionTitle.setText("Day 1 · The heart of " + destination);
-            list.add(new ItineraryActivityItem(
-                    "09:00 · 1.5 hours",
-                    "Bahia Palace",
-                    destination + " · Culture",
-                    "★ 4.7 (850) · 80 DH",
-                    R.drawable.culture1
-            ));
-            list.add(new ItineraryActivityItem(
-                    "12:30 · 1 hour",
-                    "Jemaa el-Fnaa Square",
-                    destination + " · Market",
-                    "★ 4.8 (1,200) · Free",
-                    R.drawable.culture2
-            ));
-        } else {
-            tvDaySectionTitle.setText("Day " + day + " · Exploring " + destination);
-            list.add(new ItineraryActivityItem(
-                    "10:00 · 2 hours",
-                    "Atlas Valley Excursion",
-                    destination + " · Nature",
-                    "★ 4.6 (410) · 250 DH",
-                    R.drawable.nature1
-            ));
+        activityContainer.removeAllViews();
+
+        for (TripActivity activity : day.getActivities()) {
+            View card = getLayoutInflater().inflate(
+                    R.layout.item_trip_activity, activityContainer, false
+            );
+
+            ((TextView) card.findViewById(R.id.activityTime))
+                    .setText(activity.getTime() + " · " + activity.getDuration());
+            ((TextView) card.findViewById(R.id.activityTitle))
+                    .setText(activity.getTitle());
+            ((TextView) card.findViewById(R.id.activityMeta))
+                    .setText(activity.getCategory());
+            ((TextView) card.findViewById(R.id.activityRating))
+                    .setText("★ " + activity.getRating() + " (" + activity.getReviews() + ") · "
+                            + activity.getPrice() + " DH");
+
+            ((android.widget.ImageView) card.findViewById(R.id.activityImage))
+                    .setImageResource(activity.getImageRes());
+
+            card.setOnClickListener(v -> {
+                Intent intent = new Intent(this, TripActivityDetailsActivity.class);
+                intent.putExtra("activity_id", activity.getId());
+                startActivity(intent);
+            });
+
+            activityContainer.addView(card);
         }
+    }
 
-        rvDayActivities.setAdapter(new ItineraryAdapter(list));
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 }
