@@ -11,7 +11,7 @@ The mobile application is written in **Java**.
 Use:
 
 - Java
-- Android Native
+  - Android Native
 - Android Studio
 - Material 3
 - Gradle Kotlin DSL

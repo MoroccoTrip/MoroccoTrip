@@ -12,18 +12,66 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MoroccoTrip"
         tools:targetApi="31">
+
         <activity
+
             android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".auth.WelcomeActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
+            android:name=".drip_profile.CreateProfileFirstStepActivity"
+            android:exported="true"></activity>
+
+        <activity
+            android:name=".search.SearchActivity"
+            android:exported="true">
+
+
+        </activity>
+
+        <activity
+            android:name=".drip_profile.CreateProfileSecondStepActivity"
+            android:exported="true"></activity>
+
+
+        <activity
+            android:name=".drip_profile.ProfileSummaryActivity"
+            android:exported="true"></activity>
+
+        <activity
+            android:name=".drip_profile.CreateProfileThirdStepActivity"
+            android:exported="true"></activity>
+
+        <activity
+            android:name=".details.BaseDetailsActivity"
+            android:exported="true"></activity>
+
+        <activity
+            android:name=".details.ExperienceDetailsActivity"
+            android:exported="true"></activity>
+
+
+        <activity
+            android:name=".details.PlaceDetailsActivity"
+            android:exported="true"></activity>
+
+
+        <activity
+            android:name=".trip.CreateTripActivity"
+            android:exported="true">
+
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
         <activity
             android:name=".auth.LoginActivity"
@@ -45,6 +93,15 @@
             android:name=".HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-    </application>
 
+
+        <activity
+            android:name=".trip.TripActivityDetailsActivity"
+            android:exported="true"></activity>
+        <activity
+            android:name=".trip.TripDetailsActivity"
+            android:exported="true"></activity>
+
+
+    </application>
 </manifest>
