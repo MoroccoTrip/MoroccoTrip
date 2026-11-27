@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-<<<<<<< HEAD
+
     <color name="primary_deep_blue">#163A5F</color>
     <color name="primary_light">#E8F1F8</color>
     <color name="morocco_terracotta">#D97745</color>
@@ -12,8 +12,7 @@
     <color name="success_green">#2E8B68</color>
     <color name="rating_star">#F9B72A</color>
     <color name="error_red">#D64545</color>
-</resources>
-=======
+
     <color name="primary">#1F3A5F</color>
     <color name="background">#F5F7FA</color>
     <color name="text">#111827</color>
@@ -30,4 +29,3 @@
         <color name="ai_stroke">#DCE3EA</color>
 
 </resources>
->>>>>>> bilal-devlop

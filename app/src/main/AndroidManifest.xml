@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -13,95 +14,108 @@
         android:theme="@style/Theme.MoroccoTrip"
         tools:targetApi="31">
 
-        <activity
+        <!-- ==================== MAIN ==================== -->
 
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
+
+
+        <!-- ==================== AUTH ==================== -->
+
         <activity
             android:name=".auth.WelcomeActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
 
-
-        <activity
-            android:name=".drip_profile.CreateProfileFirstStepActivity"
-            android:exported="true"></activity>
-
-        <activity
-            android:name=".search.SearchActivity"
-            android:exported="true">
-
-
-        </activity>
-
-        <activity
-            android:name=".drip_profile.CreateProfileSecondStepActivity"
-            android:exported="true"></activity>
-
-
-        <activity
-            android:name=".drip_profile.ProfileSummaryActivity"
-            android:exported="true"></activity>
-
-        <activity
-            android:name=".drip_profile.CreateProfileThirdStepActivity"
-            android:exported="true"></activity>
-
-        <activity
-            android:name=".details.BaseDetailsActivity"
-            android:exported="true"></activity>
-
-        <activity
-            android:name=".details.ExperienceDetailsActivity"
-            android:exported="true"></activity>
-
-
-        <activity
-            android:name=".details.PlaceDetailsActivity"
-            android:exported="true"></activity>
-
-
-        <activity
-            android:name=".trip.CreateTripActivity"
-            android:exported="true">
-
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-        </activity>
         <activity
             android:name=".auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".auth.ForgotPasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".auth.ResetPasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".HomeActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
 
+
+        <!-- ==================== PROFILE ==================== -->
+
+        <activity
+            android:name=".drip_profile.CreateProfileFirstStepActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".drip_profile.CreateProfileSecondStepActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".drip_profile.CreateProfileThirdStepActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".drip_profile.ProfileSummaryActivity"
+            android:exported="false" />
+
+
+        <!-- ==================== SEARCH ==================== -->
+
+        <activity
+            android:name=".search.SearchActivity"
+            android:exported="false" />
+
+
+        <!-- ==================== DETAILS ==================== -->
+
+        <activity
+            android:name=".details.BaseDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".details.ExperienceDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".details.PlaceDetailsActivity"
+            android:exported="false" />
+
+
+        <!-- ==================== TRIP ==================== -->
+
+        <activity
+            android:name=".trip.CreateTripActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".trip.TripDetailsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".trip.TripActivityDetailsActivity"
-            android:exported="true"></activity>
-        <activity
-            android:name=".trip.TripDetailsActivity"
-            android:exported="true"></activity>
-
+            android:exported="false" />
 
     </application>
+
 </manifest>

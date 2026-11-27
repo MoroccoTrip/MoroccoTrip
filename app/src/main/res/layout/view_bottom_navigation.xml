@@ -1,29 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/bottomNavigation"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
+    android:layout_height="64dp"
     android:orientation="horizontal"
-    android:gravity="center"
-    android:background="@color/white"
-    android:elevation="8dp"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp">
+    android:background="#FFFFFF"
+    android:gravity="center_vertical">
 
+    <!-- HOME -->
     <LinearLayout
         android:id="@+id/navHome"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:clickable="true"
-        android:focusable="true">
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/navHomeIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
             android:src="@drawable/ic_home"
             android:contentDescription="Home" />
 
@@ -31,25 +29,25 @@
             android:id="@+id/navHomeText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
             android:text="Home"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
     </LinearLayout>
 
+
+    <!-- DISCOVER -->
     <LinearLayout
         android:id="@+id/navDiscover"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:clickable="true"
-        android:focusable="true">
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/navDiscoverIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
             android:src="@drawable/ic_search"
             android:contentDescription="Discover" />
 
@@ -57,95 +55,87 @@
             android:id="@+id/navDiscoverText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
             android:text="Discover"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
     </LinearLayout>
 
+
+    <!-- AI -->
     <LinearLayout
         android:id="@+id/navAi"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:clickable="true"
-        android:focusable="true">
+        android:orientation="vertical">
 
-        <FrameLayout
-            android:layout_width="44dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_nav_ai">
-
-            <ImageView
-                android:id="@+id/navAiIcon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_auto_awesome"
-                android:contentDescription="AI Assistant" />
-        </FrameLayout>
+        <ImageView
+            android:id="@+id/navAiIcon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_ai"
+            android:contentDescription="AI" />
 
         <TextView
             android:id="@+id/navAiText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:text="AI"
-            android:textStyle="bold"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
     </LinearLayout>
 
+
+    <!-- TRIPS -->
     <LinearLayout
         android:id="@+id/navTrips"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:clickable="true"
-        android:focusable="true">
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/navTripsIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_luggage"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_trip"
             android:contentDescription="Trips" />
 
         <TextView
             android:id="@+id/navTripsText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
             android:text="Trips"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
     </LinearLayout>
 
+
+    <!-- PROFILE -->
     <LinearLayout
         android:id="@+id/navProfile"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:clickable="true"
-        android:focusable="true">
+        android:orientation="vertical">
 
         <ImageView
             android:id="@+id/navProfileIcon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_person"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_profile"
             android:contentDescription="Profile" />
 
         <TextView
             android:id="@+id/navProfileText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
             android:text="Profile"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
+
     </LinearLayout>
 
 </LinearLayout>
