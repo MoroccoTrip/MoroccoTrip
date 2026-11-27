@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@android:color/transparent"
+        android:navigationIcon="@drawable/ic_back"
+        android:title="Create your trip"
+        android:titleTextColor="@color/primary"
+        android:titleTextAppearance="@style/TextAppearance.MoroccoTrip.Toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="A few details. A journey made for you."
+                android:textColor="@color/muted"
+                android:textSize="12sp"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AI will create an itinerary based on your preferences."
+                android:textColor="@color/primary"
+                android:textSize="13sp"
+                android:padding="16dp"
+                android:background="@drawable/bg_info"
+                android:layout_marginBottom="22dp" />
+
+            <TextView style="@style/FormLabel" android:text="Trip name" />
+            <EditText
+                android:id="@+id/tripName"
+                style="@style/FormInput"
+                android:hint="Trip name" />
+
+            <TextView style="@style/FormLabel" android:text="Destination" />
+            <Spinner
+                android:id="@+id/destinationSpinner"
+                style="@style/FormInput" />
+
+            <TextView style="@style/FormLabel" android:text="Start date" />
+            <EditText
+                android:id="@+id/startDate"
+                style="@style/FormInput"
+                android:inputType="text" />
+
+            <TextView style="@style/FormLabel" android:text="End date" />
+            <EditText
+                android:id="@+id/endDate"
+                style="@style/FormInput"
+                android:inputType="text" />
+
+            <TextView style="@style/FormLabel" android:text="Budget" />
+            <EditText
+                android:id="@+id/budget"
+                style="@style/FormInput"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/generateButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Generate with AI"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@drawable/bg_primary_button" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

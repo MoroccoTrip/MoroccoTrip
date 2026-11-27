@@ -12,15 +12,85 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MoroccoTrip"
         tools:targetApi="31">
+
         <activity
-            android:name=".MainActivity"
+            android:name=".drip_profile.CreateProfileFirstStepActivity"
             android:exported="true">
+
+
+
+        </activity>
+
+        <activity
+            android:name=".search.SearchActivity"
+            android:exported="true">
+
+
+        </activity>
+
+        <activity
+            android:name=".drip_profile.CreateProfileSecondStepActivity"
+            android:exported="true">
+        </activity>
+
+
+        <activity
+            android:name=".drip_profile.ProfileSummaryActivity"
+            android:exported="true">
+        </activity>
+
+        <activity
+            android:name=".drip_profile.CreateProfileThirdStepActivity"
+            android:exported="true">
+        </activity>
+
+        <activity
+            android:name=".details.BaseDetailsActivity"
+            android:exported="true">
+        </activity>
+
+        <activity
+            android:name=".details.ExperienceDetailsActivity"
+            android:exported="true">
+        </activity>
+
+
+
+        <activity
+            android:name=".details.PlaceDetailsActivity"
+            android:exported="true">
+        </activity>
+
+
+        <activity
+            android:name=".trip.CreateTripActivity"
+            android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-    </application>
 
+        </activity>
+
+
+        <activity
+            android:name=".trip.TripActivityDetailsActivity"
+            android:exported="true">
+        </activity>
+        <activity
+            android:name=".trip.TripDetailsActivity"
+            android:exported="true">
+        </activity>
+
+
+
+
+        <!-- MainActivity is no longer the launcher -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+    </application>
 </manifest>
