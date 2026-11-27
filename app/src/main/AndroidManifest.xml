@@ -113,7 +113,16 @@
             android:exported="false" />
 
         <activity
-            android:name=".trip.TripActivityDetailsActivity"
+            android:name=".trips.TripActivityDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".trips.AddExpenseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".assistant.AiAssistantActivity"
+            android:exported="false" />
+        <activity
+            android:name=".reviews.RatePlaceActivity"
             android:exported="false" />
 
     </application>

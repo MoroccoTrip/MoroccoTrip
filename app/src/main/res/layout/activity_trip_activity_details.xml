@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -42,14 +44,16 @@
                 android:textColor="@color/muted"
                 android:textSize="11sp" />
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/activityHero"
                 android:layout_width="match_parent"
-                android:layout_height="190dp"
+                android:layout_height="210dp"
                 android:layout_marginTop="18dp"
+                android:contentDescription="Activity image"
                 android:scaleType="centerCrop"
                 android:background="@drawable/bg_image_rounded"
-                android:clipToOutline="true" />
+                android:clipToOutline="true"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Large" />
 
             <TextView
                 android:id="@+id/activityTitle"
@@ -57,7 +61,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:textColor="@color/primary"
-                android:textSize="19sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -66,39 +70,41 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:textColor="@color/muted"
-                android:textSize="11sp" />
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/rating"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:textColor="@color/primary"
-                android:textSize="11sp" />
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_info">
+                android:background="@drawable/bg_info"
+                android:orientation="vertical"
+                android:padding="16dp">
 
                 <TextView
                     android:id="@+id/schedule"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/primary"
-                    android:textSize="12sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/priceLocation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="9dp"
-                    android:textColor="@color/primary"
-                    android:textSize="10sp" />
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
+
             </LinearLayout>
 
             <TextView
@@ -107,28 +113,32 @@
                 android:layout_marginTop="22dp"
                 android:text="About this activity"
                 android:textColor="@color/text"
-                android:textSize="14sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/about"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:textColor="@color/muted"
-                android:textSize="11sp"
+                android:textSize="14sp"
                 android:lineSpacingExtra="3dp" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/editActivity"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/primary"
                 android:text="Edit activity"
+                android:textAllCaps="false"
                 android:textColor="@color/white"
+                android:textSize="15sp"
                 android:textStyle="bold"
-                android:background="@drawable/bg_primary_button" />
+                app:cornerRadius="12dp" />
+
         </LinearLayout>
     </ScrollView>
+
 </LinearLayout>

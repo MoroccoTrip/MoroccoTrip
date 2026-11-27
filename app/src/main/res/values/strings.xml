@@ -36,4 +36,8 @@
     <string name="error_name_required">Full name is required</string>
     <string name="error_password_rules">Use 8+ characters, a number and a symbol</string>
     <string name="error_passwords_mismatch">Passwords do not match</string>
+
+    <string name="place_location_category">%1$s · %2$s</string>
+    <string name="rated_stars_format">Rated %1$d of 5 stars</string>
+    <string name="review_submitted_format">Review submitted (%1$d/5)</string>
 </resources>
