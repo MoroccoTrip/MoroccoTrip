@@ -1,3 +1,9 @@
+/**
+ * MoroccoTrip
+ *
+ * @author Bilal Zouine
+ * @project MoroccoTrip
+ */
 package com.moroccotrip.app.navigation;
 
 import android.app.Activity;
@@ -13,6 +19,7 @@ import com.moroccotrip.app.drip_profile.CreateProfileFirstStepActivity;
 import com.moroccotrip.app.search.SearchActivity;
 import com.moroccotrip.app.trip.CreateTripActivity;
 import com.moroccotrip.app.trip.TripDetailsActivity;
+import com.moroccotrip.app.trips.MyTripsActivity;
 
 public final class BottomNavigationManager {
 
@@ -52,7 +59,7 @@ public final class BottomNavigationManager {
         );
 
         trips.setOnClickListener(v ->
-                open(activity, TripDetailsActivity.class, currentPage)
+                open(activity, MyTripsActivity.class, currentPage)
         );
 
         profile.setOnClickListener(v ->
@@ -99,7 +106,7 @@ public final class BottomNavigationManager {
             return "ai";
         }
 
-        if (activityClass == TripDetailsActivity.class) {
+        if (activityClass == MyTripsActivity.class) {
             return "trips";
         }
 
