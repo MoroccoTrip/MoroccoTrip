@@ -138,6 +138,12 @@
         <activity
             android:name=".reviews.RatePlaceActivity"
             android:exported="false" />
+        <activity
+            android:name=".destinations.ExploreDestinationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".destinations.PopularDestinationsActivity"
+            android:exported="false" />
 
     </application>
 

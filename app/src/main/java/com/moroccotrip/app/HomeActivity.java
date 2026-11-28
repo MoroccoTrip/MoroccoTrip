@@ -1,5 +1,6 @@
 package com.moroccotrip.app;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
@@ -11,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.imageview.ShapeableImageView;
+import com.moroccotrip.app.destinations.ExploreDestinationsActivity;
+import com.moroccotrip.app.destinations.PopularDestinationsActivity;
 import com.moroccotrip.app.navigation.BottomNavigationManager;
 
 public class HomeActivity extends AppCompatActivity {
@@ -63,20 +66,14 @@ public class HomeActivity extends AppCompatActivity {
             return false;
         });
 
+        // Explore destinations: opens the Explore destinations page
         btnExploreDestinations.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        "Explore destinations",
-                        Toast.LENGTH_SHORT
-                ).show()
+                startActivity(new Intent(this, ExploreDestinationsActivity.class))
         );
 
+        // See all: opens the Popular destinations page
         tvSeeAll.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        "See all destinations",
-                        Toast.LENGTH_SHORT
-                ).show()
+                startActivity(new Intent(this, PopularDestinationsActivity.class))
         );
 
         itemMarrakech.setOnClickListener(v ->
