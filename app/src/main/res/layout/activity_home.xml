@@ -9,9 +9,11 @@
     android:layout_height="match_parent"
     android:background="#F7F9FC"
 
+    android:clipChildren="false"
+    android:clipToPadding="false"
+
     tools:context=".HomeActivity"
     tools:ignore="HardcodedText">
-
 
     <!-- ========================================================= -->
     <!-- HOME CONTENT                                               -->
@@ -25,12 +27,13 @@
 
         android:fillViewport="true"
 
+        android:clipChildren="false"
+        android:clipToPadding="false"
+
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation">
-
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,7 +41,6 @@
 
             android:orientation="vertical"
             android:padding="20dp">
-
 
             <!-- ================================================= -->
             <!-- HEADER                                             -->
@@ -51,7 +53,6 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-
                 <!-- TITLE -->
 
                 <LinearLayout
@@ -60,7 +61,6 @@
 
                     android:layout_weight="1"
                     android:orientation="vertical">
-
 
                     <TextView
                         android:id="@+id/tvTitleDiscover"
@@ -72,7 +72,6 @@
                         android:textColor="#102A43"
                         android:textSize="28sp"
                         android:textStyle="bold" />
-
 
                     <TextView
                         android:id="@+id/tvSubtitle"
@@ -87,7 +86,6 @@
                         android:textSize="14sp" />
 
                 </LinearLayout>
-
 
                 <!-- PROFILE AVATAR -->
 
@@ -125,7 +123,6 @@
                 app:cardElevation="1dp"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
-
 
                 <EditText
                     android:id="@+id/etSearch"
@@ -169,13 +166,11 @@
                 app:cardCornerRadius="18dp"
                 app:cardElevation="2dp">
 
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
 
                     android:orientation="vertical">
-
 
                     <!-- MOROCCO IMAGE -->
 
@@ -204,7 +199,6 @@
 
                         android:padding="18dp">
 
-
                         <TextView
                             android:id="@+id/tvExploreTitle"
 
@@ -216,7 +210,6 @@
                             android:textColor="#FFFFFF"
                             android:textSize="22sp"
                             android:textStyle="bold" />
-
 
                         <TextView
                             android:id="@+id/tvExploreDesc"
@@ -273,7 +266,6 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-
                 <TextView
                     android:id="@+id/tvPopularTitle"
 
@@ -287,7 +279,6 @@
                     android:textColor="#102A43"
                     android:textSize="18sp"
                     android:textStyle="bold" />
-
 
                 <TextView
                     android:id="@+id/tvSeeAll"
@@ -317,7 +308,6 @@
                 android:layout_marginTop="12dp"
 
                 android:baselineAligned="false"
-
                 android:orientation="horizontal">
 
 
@@ -336,14 +326,12 @@
 
                     android:orientation="vertical">
 
-
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="115dp"
 
                         app:cardCornerRadius="14dp"
                         app:cardElevation="1dp">
-
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -357,7 +345,6 @@
 
                     </com.google.android.material.card.MaterialCardView>
 
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -369,7 +356,6 @@
                         android:textColor="#102A43"
                         android:textSize="16sp"
                         android:textStyle="bold" />
-
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -401,14 +387,12 @@
 
                     android:orientation="vertical">
 
-
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="115dp"
 
                         app:cardCornerRadius="14dp"
                         app:cardElevation="1dp">
-
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -422,7 +406,6 @@
 
                     </com.google.android.material.card.MaterialCardView>
 
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -434,7 +417,6 @@
                         android:textColor="#102A43"
                         android:textSize="16sp"
                         android:textStyle="bold" />
-
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -467,7 +449,7 @@
         layout="@layout/view_bottom_navigation"
 
         android:layout_width="0dp"
-        android:layout_height="64dp"
+        android:layout_height="200dp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

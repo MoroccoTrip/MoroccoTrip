@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.moroccotrip.app.R;
-
 public class RatePlaceActivity extends AppCompatActivity {
 
     @Override

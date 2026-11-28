@@ -1,85 +1,76 @@
+/**
+ * MoroccoTrip
+ *
+ * @author Bilal Zouine Ikram Elkhauloufi
+ * @project MoroccoTrip
+ */
 package com.moroccotrip.app.recommendations;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.moroccotrip.app.HomeActivity;
 import com.moroccotrip.app.R;
-import com.moroccotrip.app.drip_profile.ProfileSummaryActivity;
-import com.moroccotrip.app.trips.MyTripsActivity;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.moroccotrip.app.data.Place;
+import com.moroccotrip.app.navigation.BottomNavigationManager;
+import com.moroccotrip.app.trip.CreateTripActivity;
+import com.moroccotrip.app.trip.TripRepository;
+import com.moroccotrip.app.trip.TripSelection;
+import com.moroccotrip.app.trip.model.Trip;
+import com.moroccotrip.app.trip.model.TripDay;
 
 public class RecommendationsActivity extends AppCompatActivity {
+
+    private RecommendationAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recommendations);
 
-        // Bottom bar: Home, Trips, Recommendations, Profile
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.inflateMenu(R.menu.bottom_nav_home);
-        bottomNav.setSelectedItemId(R.id.nav_recommendations);
-        bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_home) {
-                startActivity(new Intent(this, HomeActivity.class));
-            } else if (id == R.id.nav_trips) {
-                startActivity(new Intent(this, MyTripsActivity.class));
-            } else if (id == R.id.nav_profile) {
-                startActivity(new Intent(this, ProfileSummaryActivity.class));
-            }
-            return true;
-        });
+        BottomNavigationManager.setup(this, "recommendation");
 
-        RecyclerView rvRecommendations = findViewById(R.id.rvRecommendations);
-        rvRecommendations.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new RecommendationAdapter(
+                RecommendationRepository.getRecommendations(), this::addToTrip);
 
-        List<RecommendationItem> list = new ArrayList<>();
-        list.add(new RecommendationItem(
-                "Jemaa el-Fnaa",
-                "Marrakech · Culture · Market",
-                "★ 4.7 (328 reviews)",
-                "92% match for you",
-                "Matches your interest in culture and fits your budget.",
-                "Free entry",
-                R.drawable.culture1
-        ));
-        list.add(new RecommendationItem(
-                "Atlas Mountains Trail",
-                "Imlil · Nature · Hiking",
-                "★ 4.8 (215 reviews)",
-                "89% match for you",
-                "Great fit for your nature preference and car travel.",
-                "250 DH",
-                R.drawable.nature1
-        ));
-        list.add(new RecommendationItem(
-                "Historic Medina Walk",
-                "Fes · Culture · Heritage",
-                "★ 4.6 (184 reviews)",
-                "86% match for you",
-                "Highlights cultural landmarks within your trip budget.",
-                "120 DH",
-                R.drawable.culture2
-        ));
-        list.add(new RecommendationItem(
-                "Ourika Valley",
-                "Marrakech Region · Nature · Scenery",
-                "★ 4.7 (142 reviews)",
-                "84% match for you",
-                "Easy road trip by car with scenic nature stops.",
-                "180 DH",
-                R.drawable.nature2
-        ));
+        RecyclerView list = findViewById(R.id.rvRecommendations);
+        list.setLayoutManager(new LinearLayoutManager(this));
+        list.setAdapter(adapter);
+    }
 
-        rvRecommendations.setAdapter(new RecommendationAdapter(list));
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Trips may have changed, so refresh the "Added" buttons
+        adapter.notifyDataSetChanged();
+    }
+
+    private void addToTrip(Place place) {
+        Trip trip = TripRepository.getTripForNewPlaces();
+
+        if (trip == null) {
+            // No open trip: preselect the place and let the user create one
+            TripSelection.add(place.getId());
+            showMessage("Create a trip to add " + place.getName());
+            startActivity(new Intent(this, CreateTripActivity.class));
+            return;
+        }
+
+        TripDay day = TripRepository.addPlaceToTrip(trip, place);
+        if (day == null) {
+            showMessage(place.getName() + " is already in " + trip.getName());
+            return;
+        }
+
+        showMessage(place.getName() + " added to " + trip.getName()
+                + " (Day " + day.getDayNumber() + ")");
+    }
+
+    private void showMessage(String text) {
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
     }
 }

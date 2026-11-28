@@ -41,6 +41,30 @@ public class Trip implements Serializable {
     public int getRemaining() { return budget - spent; }
     public List<TripDay> getDays() { return days; }
 
+    public int getActivityCount() {
+        int count = 0;
+        for (TripDay day : days) count += day.getActivities().size();
+        return count;
+    }
+
+    /** Image of the first activity, or 0 when the trip has none. */
+    public int getCoverImage() {
+        for (TripDay day : days) {
+            if (!day.getActivities().isEmpty()) return day.getActivities().get(0).getImageRes();
+        }
+        return 0;
+    }
+
+    /** Percentage of days that have at least one activity. */
+    public int getPlanningProgress() {
+        if (days.isEmpty()) return 0;
+        int planned = 0;
+        for (TripDay day : days) {
+            if (!day.getActivities().isEmpty()) planned++;
+        }
+        return planned * 100 / days.size();
+    }
+
     public void updateInfo(String name, String destination, String startDate, String endDate, int budget) {
         this.name = name;
         this.destination = destination;
@@ -50,5 +74,30 @@ public class Trip implements Serializable {
     }
 
     public void addDay(TripDay day) { days.add(day); }
-    public void removeDay(TripDay day) { days.remove(day); }
+
+    /** Removes the day and keeps day numbering continuous. */
+    public void removeDay(TripDay day) {
+        days.remove(day);
+        for (int i = 0; i < days.size(); i++) {
+            days.get(i).setDayNumber(i + 1);
+        }
+    }
+
+    /** Returns the activity with this id, or null if there is none. */
+    public TripActivity findActivity(String activityId) {
+        for (TripDay day : days) {
+            for (TripActivity activity : day.getActivities()) {
+                if (activity.getId().equals(activityId)) return activity;
+            }
+        }
+        return null;
+    }
+
+    /** Returns the day that contains this activity, or null if there is none. */
+    public TripDay findDayOf(TripActivity activity) {
+        for (TripDay day : days) {
+            if (day.getActivities().contains(activity)) return day;
+        }
+        return null;
+    }
 }

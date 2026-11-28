@@ -30,6 +30,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.moroccotrip.app.R;
 import com.moroccotrip.app.data.Place;
 import com.moroccotrip.app.data.PlaceRepository;
+import com.moroccotrip.app.navigation.BottomNavigationManager;
 import com.moroccotrip.app.place.PlaceAdapter;
 
 import java.util.ArrayList;
@@ -70,6 +71,10 @@ public class SearchActivity extends AppCompatActivity {
 
         initViews();
         searchHistoryManager = new SearchHistoryManager(this);
+
+        // Shared bottom navigation
+        BottomNavigationManager.setup(this, "discover");
+
 
         loadData();
         setupRecyclerView();

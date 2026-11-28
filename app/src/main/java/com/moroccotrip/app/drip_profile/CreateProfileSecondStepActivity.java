@@ -33,10 +33,11 @@ import java.util.Set;
 
 public class CreateProfileSecondStepActivity extends AppCompatActivity {
 
-    private static final String[] INTEREST_NAMES =
-            {"Culture", "Gastronomy", "Nature", "Adventure", "Shopping", "Relaxation"};
+    private static final String[] INTEREST_NAMES = {
+            "Culture", "Gastronomy", "Nature",
+            "Adventure", "Shopping", "Relaxation"
+    };
 
-    // TODO: replace with your own photos (one per interest)
     private static final int[] INTEREST_IMAGES = {
             R.drawable.bahia_palace,
             R.drawable.jemaa_elfnaa,
@@ -58,14 +59,7 @@ public class CreateProfileSecondStepActivity extends AppCompatActivity {
         interestsGrid = findViewById(R.id.interestsGrid);
         interestsCount = findViewById(R.id.interestsCount);
 
-        // restore saved interests (default: Culture + Nature like the design)
-        Set<String> saved = ProfileStore.prefs(this)
-                .getStringSet(ProfileStore.INTERESTS, null);
-        if (saved != null) {
-            selectedInterests.addAll(saved);
-        } else {
-            selectedInterests.addAll(Arrays.asList("Culture", "Nature"));
-        }
+        loadSavedInterests();
 
         buildCards();
         updateCount();
@@ -73,41 +67,72 @@ public class CreateProfileSecondStepActivity extends AppCompatActivity {
         ImageButton back = findViewById(R.id.backButton);
         back.setOnClickListener(v -> finish());
 
-        TextView next = findViewById(R.id.continueButton);
-        ProfileNavigator.applyEditMode(this, next);
-        next.setOnClickListener(v -> onContinue());
+        TextView continueButton = findViewById(R.id.continueButton);
+        ProfileNavigator.applyEditMode(this, continueButton);
+        continueButton.setOnClickListener(v -> onContinue());
+    }
+
+    private void loadSavedInterests() {
+        Set<String> saved = ProfileStore.prefs(this)
+                .getStringSet(ProfileStore.INTERESTS, null);
+
+        if (saved != null) {
+            selectedInterests.addAll(saved);
+        } else {
+            selectedInterests.addAll(
+                    Arrays.asList("Culture", "Nature")
+            );
+        }
     }
 
     private void onContinue() {
         if (selectedInterests.isEmpty()) {
-            Toast.makeText(this, "Choose at least one interest", Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    "Choose at least one interest",
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
         ProfileStore.prefs(this).edit()
-                .putStringSet(ProfileStore.INTERESTS, new HashSet<>(selectedInterests))
+                .putStringSet(
+                        ProfileStore.INTERESTS,
+                        new HashSet<>(selectedInterests)
+                )
                 .apply();
 
         if (ProfileNavigator.isEditMode(this)) {
-            finish();                                   // back to the summary
+            finish();
         } else {
-            startActivity(new Intent(this, CreateProfileThirdStepActivity.class));
+            startActivity(
+                    new Intent(this, CreateProfileThirdStepActivity.class)
+            );
         }
     }
 
     private void buildCards() {
         interestsGrid.removeAllViews();
+
         for (int i = 0; i < INTEREST_NAMES.length; i++) {
-            interestsGrid.addView(createCard(INTEREST_NAMES[i], INTEREST_IMAGES[i]));
+            interestsGrid.addView(
+                    createCard(
+                            INTEREST_NAMES[i],
+                            INTEREST_IMAGES[i]
+                    )
+            );
         }
     }
 
     private View createCard(String name, int imageRes) {
         FrameLayout card = new FrameLayout(this);
 
-        GridLayout.LayoutParams cardParams = new GridLayout.LayoutParams(
-                GridLayout.spec(GridLayout.UNDEFINED),
-                GridLayout.spec(GridLayout.UNDEFINED, 1f));
+        GridLayout.LayoutParams cardParams =
+                new GridLayout.LayoutParams(
+                        GridLayout.spec(GridLayout.UNDEFINED),
+                        GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                );
+
         cardParams.width = 0;
         cardParams.height = GridLayout.LayoutParams.WRAP_CONTENT;
         cardParams.setMargins(dp(6), dp(6), dp(6), dp(6));
@@ -124,45 +149,81 @@ public class CreateProfileSecondStepActivity extends AppCompatActivity {
         image.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(10));
+                outline.setRoundRect(
+                        0,
+                        0,
+                        view.getWidth(),
+                        view.getHeight(),
+                        dp(10)
+                );
             }
         });
-        content.addView(image, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(72)));
+
+        content.addView(
+                image,
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        dp(72)
+                )
+        );
 
         TextView label = new TextView(this);
         label.setText(name);
         label.setTextSize(12);
         label.setTypeface(null, Typeface.BOLD);
         label.setTextColor(Color.parseColor("#173F63"));
-        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        LinearLayout.LayoutParams labelParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
         labelParams.topMargin = dp(8);
         labelParams.bottomMargin = dp(2);
         content.addView(label, labelParams);
 
-        card.addView(content, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT));
+        card.addView(
+                content,
+                new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                )
+        );
 
         ImageView badge = new ImageView(this);
         badge.setBackgroundResource(R.drawable.bg_check_badge);
         badge.setImageResource(R.drawable.ic_check);
         badge.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         badge.setPadding(dp(4), dp(4), dp(4), dp(4));
+
         FrameLayout.LayoutParams badgeParams =
-                new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.TOP | Gravity.END);
+                new FrameLayout.LayoutParams(
+                        dp(20),
+                        dp(20),
+                        Gravity.TOP | Gravity.END
+                );
+
         badgeParams.setMargins(0, dp(6), dp(6), 0);
         card.addView(badge, badgeParams);
 
-        applyStyle(card, badge, selectedInterests.contains(name));
+        applyStyle(
+                card,
+                badge,
+                selectedInterests.contains(name)
+        );
 
         card.setOnClickListener(v -> {
             if (!selectedInterests.remove(name)) {
                 selectedInterests.add(name);
             }
-            applyStyle(card, badge, selectedInterests.contains(name));
+
+            applyStyle(
+                    card,
+                    badge,
+                    selectedInterests.contains(name)
+            );
+
             updateCount();
         });
 
@@ -170,20 +231,33 @@ public class CreateProfileSecondStepActivity extends AppCompatActivity {
     }
 
     private void applyStyle(View card, View badge, boolean selected) {
-        card.setBackgroundResource(selected
-                ? R.drawable.bg_interest_card_selected
-                : R.drawable.bg_interest_card);
-        badge.setVisibility(selected ? View.VISIBLE : View.GONE);
+        card.setBackgroundResource(
+                selected
+                        ? R.drawable.bg_interest_card_selected
+                        : R.drawable.bg_interest_card
+        );
+
+        badge.setVisibility(
+                selected ? View.VISIBLE : View.GONE
+        );
     }
 
     private void updateCount() {
-        int n = selectedInterests.size();
+        int count = selectedInterests.size();
+
         interestsCount.setText(
-                (n == 1 ? "1 interest selected" : n + " interests selected")
-                        + " · You can change these later.");
+                (count == 1
+                        ? "1 interest selected"
+                        : count + " interests selected")
+                        + " · You can change these later."
+        );
     }
 
     private int dp(int value) {
-        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+        return (int) (
+                value * getResources()
+                        .getDisplayMetrics()
+                        .density + 0.5f
+        );
     }
 }

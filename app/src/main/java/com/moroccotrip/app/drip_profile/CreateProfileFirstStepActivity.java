@@ -7,6 +7,7 @@
 package com.moroccotrip.app.drip_profile;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
@@ -20,16 +21,26 @@ import com.moroccotrip.app.R;
 
 public class CreateProfileFirstStepActivity extends AppCompatActivity {
 
-    private static final String[] COUNTRIES =
-            {"Morocco", "France", "Spain", "Germany", "United Kingdom", "United States"};
-    private static final String[] LANGUAGES =
-            {"English", "Français", "العربية", "Español"};
-    private static final String[] DURATIONS =
-            {"1-2 days", "3 days", "5 days", "7+ days"};
-    private static final String[] TRANSPORTS =
-            {"Car", "Bus", "Train", "Taxi", "Walking"};
+    private static final String[] COUNTRIES = {
+            "Morocco", "France", "Spain", "Germany", "United Kingdom", "United States"
+    };
 
-    private Spinner countrySpinner, languageSpinner, durationSpinner, transportSpinner;
+    private static final String[] LANGUAGES = {
+            "English", "Français", "العربية", "Español"
+    };
+
+    private static final String[] DURATIONS = {
+            "1-2 days", "3 days", "5 days", "7+ days"
+    };
+
+    private static final String[] TRANSPORTS = {
+            "Car", "Bus", "Train", "Taxi", "Walking"
+    };
+
+    private Spinner countrySpinner;
+    private Spinner languageSpinner;
+    private Spinner durationSpinner;
+    private Spinner transportSpinner;
     private EditText budgetInput;
 
     @Override
@@ -43,30 +54,52 @@ public class CreateProfileFirstStepActivity extends AppCompatActivity {
         transportSpinner = findViewById(R.id.transportSpinner);
         budgetInput = findViewById(R.id.budgetInput);
 
-        android.content.SharedPreferences p = ProfileStore.prefs(this);
-
-        bindSpinner(countrySpinner, COUNTRIES,
-                p.getString(ProfileStore.COUNTRY, "Morocco"));
-        bindSpinner(languageSpinner, LANGUAGES,
-                p.getString(ProfileStore.LANGUAGE, "English"));
-        bindSpinner(durationSpinner, DURATIONS,
-                p.getString(ProfileStore.TRIP_DURATION_STEP1, "5 days"));
-        bindSpinner(transportSpinner, TRANSPORTS,
-                p.getString(ProfileStore.TRANSPORT_STEP1, "Car"));
-
-        budgetInput.setText(String.valueOf(p.getInt(ProfileStore.TRIP_BUDGET, 3000)));
+        loadSavedValues();
 
         ImageButton back = findViewById(R.id.backButton);
         back.setOnClickListener(v -> finish());
 
-        TextView next = findViewById(R.id.continueButton);
-        ProfileNavigator.applyEditMode(this, next);
-        next.setOnClickListener(v -> onContinue());
+        TextView continueButton = findViewById(R.id.continueButton);
+        ProfileNavigator.applyEditMode(this, continueButton);
+        continueButton.setOnClickListener(v -> onContinue());
+    }
+
+    private void loadSavedValues() {
+        SharedPreferences p = ProfileStore.prefs(this);
+
+        bindSpinner(
+                countrySpinner,
+                COUNTRIES,
+                p.getString(ProfileStore.COUNTRY, "Morocco")
+        );
+
+        bindSpinner(
+                languageSpinner,
+                LANGUAGES,
+                p.getString(ProfileStore.LANGUAGE, "English")
+        );
+
+        bindSpinner(
+                durationSpinner,
+                DURATIONS,
+                p.getString(ProfileStore.TRIP_DURATION_STEP1, "5 days")
+        );
+
+        bindSpinner(
+                transportSpinner,
+                TRANSPORTS,
+                p.getString(ProfileStore.TRANSPORT_STEP1, "Car")
+        );
+
+        budgetInput.setText(
+                String.valueOf(p.getInt(ProfileStore.TRIP_BUDGET, 3000))
+        );
     }
 
     private void bindSpinner(Spinner spinner, String[] items, String selected) {
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(this, R.layout.item_spinner, items);
+
         adapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
         spinner.setAdapter(adapter);
 
@@ -79,7 +112,9 @@ public class CreateProfileFirstStepActivity extends AppCompatActivity {
     }
 
     private void onContinue() {
-        String raw = budgetInput.getText().toString().replaceAll("[^0-9]", "");
+        String raw = budgetInput.getText()
+                .toString()
+                .replaceAll("[^0-9]", "");
 
         if (raw.isEmpty() || Integer.parseInt(raw) <= 0) {
             budgetInput.setError("Enter your budget");
@@ -88,17 +123,34 @@ public class CreateProfileFirstStepActivity extends AppCompatActivity {
         }
 
         ProfileStore.prefs(this).edit()
-                .putString(ProfileStore.COUNTRY, (String) countrySpinner.getSelectedItem())
-                .putString(ProfileStore.LANGUAGE, (String) languageSpinner.getSelectedItem())
-                .putInt(ProfileStore.TRIP_BUDGET, Integer.parseInt(raw))
-                .putString(ProfileStore.TRIP_DURATION_STEP1, (String) durationSpinner.getSelectedItem())
-                .putString(ProfileStore.TRANSPORT_STEP1, (String) transportSpinner.getSelectedItem())
+                .putString(
+                        ProfileStore.COUNTRY,
+                        (String) countrySpinner.getSelectedItem()
+                )
+                .putString(
+                        ProfileStore.LANGUAGE,
+                        (String) languageSpinner.getSelectedItem()
+                )
+                .putInt(
+                        ProfileStore.TRIP_BUDGET,
+                        Integer.parseInt(raw)
+                )
+                .putString(
+                        ProfileStore.TRIP_DURATION_STEP1,
+                        (String) durationSpinner.getSelectedItem()
+                )
+                .putString(
+                        ProfileStore.TRANSPORT_STEP1,
+                        (String) transportSpinner.getSelectedItem()
+                )
                 .apply();
 
         if (ProfileNavigator.isEditMode(this)) {
-            finish();                                   // back to the summary
+            finish();
         } else {
-            startActivity(new Intent(this, CreateProfileSecondStepActivity.class));
+            startActivity(
+                    new Intent(this, CreateProfileSecondStepActivity.class)
+            );
         }
     }
 }

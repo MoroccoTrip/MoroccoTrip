@@ -61,4 +61,11 @@
     <string name="expenses_amount_100">100 DH</string>
     <string name="expenses_amount_0">0 DH</string>
     <string name="expenses_add_button">+ Add Expense</string>
+
+
+    <string name="nav_label_home">Home</string>
+    <string name="nav_label_discover">Discover</string>
+    <string name="nav_label_ai">AI</string>
+    <string name="nav_label_trips">Trips</string>
+    <string name="nav_label_recommendation">Recommendations</string>
 </resources>

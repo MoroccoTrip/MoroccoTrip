@@ -112,7 +112,7 @@
         <!-- ==================== TRIP ==================== -->
 
         <activity
-            android:name=".trips.MyTripsActivity"
+            android:name=".trip.MyTripsActivity"
             android:exported="false" />
 
         <activity
@@ -124,13 +124,13 @@
             android:exported="false" />
 
         <activity
-            android:name=".trips.TripActivityDetailsActivity"
+            android:name=".trip.TripActivityDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".trips.ExpensesActivity"
+            android:name=".trip.ExpensesActivity"
             android:exported="false" />
         <activity
-            android:name=".trips.AddExpenseActivity"
+            android:name=".trip.AddExpenseActivity"
             android:exported="false" />
         <activity
             android:name=".assistant.AiAssistantActivity"

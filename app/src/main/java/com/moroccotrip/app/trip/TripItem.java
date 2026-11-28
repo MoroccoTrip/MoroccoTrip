@@ -1,4 +1,11 @@
-package com.moroccotrip.app.trips;
+/**
+ * MoroccoTrip
+ *
+ * @author Bilal Zouine, Ikram Elkhayloufi
+ * @project MoroccoTrip
+ */
+package com.moroccotrip.app.trip;
+
 public class TripItem {
     private final String title;
     private final String meta;

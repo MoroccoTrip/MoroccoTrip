@@ -11,23 +11,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.widget.TextView;
 
-/**
- * All navigation of the profile flow in ONE place.
- * To change where a button goes later, edit only this file.
- */
 public final class ProfileNavigator {
 
-    /**
-     * Your main / home screen.
-     * TODO: set it, e.g.  = MainActivity.class  (import it above).
-     * While it is null, "openMain" just closes the profile screens.
-     */
     private static final Class<?> MAIN_SCREEN = null;
 
     private ProfileNavigator() {
     }
-
-    // ---------- main ----------
 
     public static void openMain(Context context) {
         if (MAIN_SCREEN == null) {
@@ -36,49 +25,98 @@ public final class ProfileNavigator {
             }
             return;
         }
+
         Intent intent = new Intent(context, MAIN_SCREEN);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
         context.startActivity(intent);
     }
 
-    // ---------- profile summary ----------
-
-    /** Opens the summary and clears the 3 steps from the back stack. */
     public static void openSummary(Context context) {
-        Intent intent = new Intent(context, ProfileSummaryActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        Intent intent = new Intent(
+                context,
+                ProfileSummaryActivity.class
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
         context.startActivity(intent);
     }
 
-    // ---------- edit one step ----------
+    /**
+     * Opens the complete profile creation/edit flow.
+     *
+     * New profile:
+     *   Step 1 -> Step 2 -> Step 3 -> Summary
+     *
+     * Existing profile:
+     *   Step 1 in edit mode -> save -> Summary
+     */
+    public static void openProfileFlow(Context context) {
+        boolean profileDone =
+                ProfileStore.isProfileDone(context);
 
-    /** step = 1, 2 or 3. The step saves, then returns to the summary. */
+        Intent intent = new Intent(
+                context,
+                CreateProfileFirstStepActivity.class
+        );
+
+        if (profileDone) {
+            intent.putExtra(
+                    ProfileStore.EXTRA_EDIT_MODE,
+                    true
+            );
+        }
+
+        context.startActivity(intent);
+    }
+
+    /**
+     * Opens one profile step directly from the summary.
+     */
     public static void openEdit(Context context, int step) {
         Class<?> target;
+
         switch (step) {
             case 1:
                 target = CreateProfileFirstStepActivity.class;
                 break;
+
             case 2:
                 target = CreateProfileSecondStepActivity.class;
                 break;
+
             default:
                 target = CreateProfileThirdStepActivity.class;
                 break;
         }
+
         Intent intent = new Intent(context, target);
-        intent.putExtra(ProfileStore.EXTRA_EDIT_MODE, true);
+        intent.putExtra(
+                ProfileStore.EXTRA_EDIT_MODE,
+                true
+        );
+
         context.startActivity(intent);
     }
 
-    // ---------- helpers used by the 3 steps ----------
-
     public static boolean isEditMode(Activity activity) {
-        return activity.getIntent().getBooleanExtra(ProfileStore.EXTRA_EDIT_MODE, false);
+        return activity.getIntent().getBooleanExtra(
+                ProfileStore.EXTRA_EDIT_MODE,
+                false
+        );
     }
 
-    /** In edit mode the main button says "Save changes". */
-    public static void applyEditMode(Activity activity, TextView button) {
+    public static void applyEditMode(
+            Activity activity,
+            TextView button
+    ) {
         if (isEditMode(activity)) {
             button.setText("Save changes");
         }

@@ -1,29 +1,40 @@
+/**
+ * MoroccoTrip
+ *
+ * @author Bilal Zouine Ikram Elkhauloufi
+ * @project MoroccoTrip
+ */
 package com.moroccotrip.app.recommendations;
 
-import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.moroccotrip.app.R;
-import com.moroccotrip.app.trips.MyTripsActivity;
+import com.moroccotrip.app.data.Place;
+import com.moroccotrip.app.trip.TripRepository;
+import com.moroccotrip.app.trip.model.Trip;
 
 import java.util.List;
 
 public class RecommendationAdapter extends RecyclerView.Adapter<RecommendationAdapter.ViewHolder> {
 
-    private final List<RecommendationItem> items;
+    public interface OnAddToTripListener {
+        void onAddToTrip(Place place);
+    }
 
-    public RecommendationAdapter(List<RecommendationItem> items) {
+    private final List<RecommendationItem> items;
+    private final OnAddToTripListener listener;
+
+    public RecommendationAdapter(List<RecommendationItem> items, OnAddToTripListener listener) {
         this.items = items;
+        this.listener = listener;
     }
 
     @NonNull
@@ -36,25 +47,7 @@ public class RecommendationAdapter extends RecyclerView.Adapter<RecommendationAd
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        RecommendationItem item = items.get(position);
-        holder.ivPlaceImage.setImageResource(item.getImageResId());
-        holder.tvPlaceTitle.setText(item.getTitle());
-        holder.tvPlaceSubtitle.setText(item.getSubtitle());
-        holder.tvRating.setText(item.getRatingText());
-        holder.tvMatchBadge.setText(item.getMatchBadge());
-        holder.tvReason.setText(item.getReason());
-        holder.tvPrice.setText(item.getPrice());
-
-        // Add to Trip button: shows a message, then opens the My Trips page
-        holder.btnAddToTrip.setOnClickListener(v -> {
-            Context context = v.getContext();
-            Toast.makeText(
-                    context,
-                    item.getTitle() + " added to trip",
-                    Toast.LENGTH_SHORT
-            ).show();
-            context.startActivity(new Intent(context, MyTripsActivity.class));
-        });
+        holder.bind(items.get(position), listener);
     }
 
     @Override
@@ -63,25 +56,42 @@ public class RecommendationAdapter extends RecyclerView.Adapter<RecommendationAd
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        ImageView ivPlaceImage;
-        TextView tvPlaceTitle;
-        TextView tvPlaceSubtitle;
-        TextView tvRating;
-        TextView tvMatchBadge;
-        TextView tvReason;
-        TextView tvPrice;
-        MaterialButton btnAddToTrip;
+        private final ImageView image;
+        private final TextView title;
+        private final TextView subtitle;
+        private final TextView rating;
+        private final TextView matchBadge;
+        private final TextView reason;
+        private final TextView price;
+        private final MaterialButton addButton;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
-            ivPlaceImage = itemView.findViewById(R.id.ivPlaceImage);
-            tvPlaceTitle = itemView.findViewById(R.id.tvPlaceTitle);
-            tvPlaceSubtitle = itemView.findViewById(R.id.tvPlaceSubtitle);
-            tvRating = itemView.findViewById(R.id.tvRating);
-            tvMatchBadge = itemView.findViewById(R.id.tvMatchBadge);
-            tvReason = itemView.findViewById(R.id.tvReason);
-            tvPrice = itemView.findViewById(R.id.tvPrice);
-            btnAddToTrip = itemView.findViewById(R.id.btnAddToTrip);
+            image = itemView.findViewById(R.id.ivPlaceImage);
+            title = itemView.findViewById(R.id.tvPlaceTitle);
+            subtitle = itemView.findViewById(R.id.tvPlaceSubtitle);
+            rating = itemView.findViewById(R.id.tvRating);
+            matchBadge = itemView.findViewById(R.id.tvMatchBadge);
+            reason = itemView.findViewById(R.id.tvReason);
+            price = itemView.findViewById(R.id.tvPrice);
+            addButton = itemView.findViewById(R.id.btnAddToTrip);
+        }
+
+        void bind(RecommendationItem item, OnAddToTripListener listener) {
+            Place place = item.getPlace();
+            image.setImageResource(place.getImage());
+            title.setText(place.getName());
+            subtitle.setText(place.getCity() + " · " + place.getTags());
+            rating.setText("★ " + place.getRating() + " (" + place.getReviews() + " reviews)");
+            matchBadge.setText(item.getMatchPercent() + "% match for you");
+            reason.setText(item.getReason());
+            price.setText(place.getPriceLabel());
+
+            Trip trip = TripRepository.getTripForNewPlaces();
+            boolean added = trip != null && TripRepository.containsPlace(trip, place);
+            addButton.setEnabled(!added);
+            addButton.setText(added ? "Added" : "Add to Trip");
+            addButton.setOnClickListener(v -> listener.onAddToTrip(place));
         }
     }
 }

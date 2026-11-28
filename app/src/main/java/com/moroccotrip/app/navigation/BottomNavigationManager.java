@@ -11,249 +11,324 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.TextView;
+
+import androidx.appcompat.widget.TooltipCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.moroccotrip.app.HomeActivity;
 import com.moroccotrip.app.R;
-import com.moroccotrip.app.drip_profile.CreateProfileFirstStepActivity;
+import com.moroccotrip.app.drip_profile.ProfileSummaryActivity;
+import com.moroccotrip.app.recommendations.RecommendationsActivity;
 import com.moroccotrip.app.search.SearchActivity;
 import com.moroccotrip.app.trip.CreateTripActivity;
-import com.moroccotrip.app.trip.TripDetailsActivity;
-import com.moroccotrip.app.trips.MyTripsActivity;
+import com.moroccotrip.app.trip.MyTripsActivity;
 
 public final class BottomNavigationManager {
 
-    private static final int SELECTED = Color.rgb(31, 58, 95);
-    private static final int UNSELECTED = Color.rgb(100, 116, 139);
-    private static final int WHITE = Color.WHITE;
+    private static final int SELECTED_COLOR =
+            Color.rgb(22, 58, 95);
 
-    private BottomNavigationManager() {
-    }
+    private static final int NORMAL_COLOR =
+            Color.rgb(90, 90, 90);
 
-    public static void setup(Activity activity, String currentPage) {
+    private enum Tab {
 
-        View root = activity.findViewById(R.id.bottomNavigation);
+        HOME(
+                "home",
+                R.id.navHome,
+                HomeActivity.class
+        ),
 
-        if (root == null) {
-            throw new IllegalStateException(
-                    "view_bottom_navigation.xml must be included in this Activity layout."
-            );
+        DISCOVER(
+                "discover",
+                R.id.navDiscover,
+                SearchActivity.class
+        ),
+
+        AI(
+                "ai",
+                R.id.navAi,
+                CreateTripActivity.class
+        ),
+
+        TRIPS(
+                "trips",
+                R.id.navTrips,
+                MyTripsActivity.class
+        ),
+
+        RECOMMENDATION(
+                "recommendation",
+                R.id.navRecommendation,
+                RecommendationsActivity.class
+        );
+
+        private final String page;
+        private final int viewId;
+        private final Class<? extends Activity> screen;
+
+        Tab(
+                String page,
+                int viewId,
+                Class<? extends Activity> screen
+        ) {
+            this.page = page;
+            this.viewId = viewId;
+            this.screen = screen;
         }
 
-        View home = root.findViewById(R.id.navHome);
-        View discover = root.findViewById(R.id.navDiscover);
-        View ai = root.findViewById(R.id.navAi);
-        View trips = root.findViewById(R.id.navTrips);
-        View profile = root.findViewById(R.id.navProfile);
+        private boolean matches(String name) {
 
-        home.setOnClickListener(v ->
-                open(activity, HomeActivity.class, currentPage)
-        );
-
-        discover.setOnClickListener(v ->
-                open(activity, SearchActivity.class, currentPage)
-        );
-
-        ai.setOnClickListener(v ->
-                open(activity, CreateTripActivity.class, currentPage)
-        );
-
-        trips.setOnClickListener(v ->
-                open(activity, MyTripsActivity.class, currentPage)
-        );
-
-        profile.setOnClickListener(v ->
-                open(activity, CreateProfileFirstStepActivity.class, currentPage)
-        );
-
-        updateSelectedState(root, currentPage);
+            return page.equalsIgnoreCase(name)
+                    || (
+                    this == RECOMMENDATION
+                            && "recommendations"
+                            .equalsIgnoreCase(name)
+            );
+        }
     }
 
-    private static void open(
+    private BottomNavigationManager() {
+        // Utility class
+    }
+
+    /**
+     * Initializes the bottom navigation.
+     */
+    public static void setup(
             Activity activity,
-            Class<? extends Activity> target,
             String currentPage
     ) {
 
-        String targetPage = pageFor(target);
+        View root =
+                activity.findViewById(
+                        R.id.bottomNavigation
+                );
 
-        if (targetPage.equals(currentPage)) {
+        if (root == null) {
+            throw new IllegalStateException(
+                    "view_bottom_navigation.xml must be included "
+                            + "in this Activity layout."
+            );
+        }
+
+        applyBottomInset(root);
+
+        for (Tab tab : Tab.values()) {
+
+            ImageView button =
+                    root.findViewById(tab.viewId);
+
+            if (button == null) {
+                continue;
+            }
+
+            boolean selected =
+                    tab.matches(currentPage);
+
+            button.setSelected(selected);
+            button.setActivated(selected);
+
+            TooltipCompat.setTooltipText(
+                    button,
+                    button.getContentDescription()
+            );
+
+            updateTabAppearance(
+                    button,
+                    selected
+            );
+
+            button.setOnClickListener(
+                    v -> open(
+                            activity,
+                            tab.screen
+                    )
+            );
+        }
+    }
+
+    /**
+     * Navigate programmatically.
+     */
+    public static void navigate(
+            Activity activity,
+            String page
+    ) {
+
+        if ("profile".equalsIgnoreCase(page)) {
+
+            open(
+                    activity,
+                    ProfileSummaryActivity.class
+            );
+
             return;
         }
 
-        Intent intent = new Intent(activity, target);
+        for (Tab tab : Tab.values()) {
+
+            if (tab.matches(page)) {
+
+                open(
+                        activity,
+                        tab.screen
+                );
+
+                return;
+            }
+        }
+    }
+
+    /**
+     * Updates selected/unselected icon appearance.
+     *
+     * The selected icon floats slightly above
+     * the navigation bar.
+     */
+    private static void updateTabAppearance(
+            ImageView button,
+            boolean selected
+    ) {
+
+        float density =
+                button.getResources()
+                        .getDisplayMetrics()
+                        .density;
+
+        /*
+         * Safe floating distance.
+         *
+         * Using dp instead of raw pixels keeps
+         * the animation consistent on different
+         * screen densities.
+         */
+        float floatingOffset =
+                -8f * density;
+
+        if (selected) {
+
+            button.animate()
+                    .translationY(floatingOffset)
+                    .scaleX(1.001f)
+                    .scaleY(1.001f)
+                    .setDuration(180)
+                    .start();
+
+            button.setSelected(true);
+            button.setActivated(true);
+
+        } else {
+
+            button.animate()
+                    .translationY(0f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(180)
+                    .start();
+
+            button.setSelected(false);
+            button.setActivated(false);
+        }
+    }
+
+    /**
+     * Opens the requested navigation screen.
+     */
+    private static void open(
+            Activity activity,
+            Class<? extends Activity> target
+    ) {
+
+        /*
+         * Don't reopen the current Activity.
+         */
+        if (target.isInstance(activity)) {
+            return;
+        }
+
+        Intent intent =
+                new Intent(
+                        activity,
+                        target
+                );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+
         activity.startActivity(intent);
 
         activity.overridePendingTransition(
                 android.R.anim.fade_in,
                 android.R.anim.fade_out
         );
+
+        /*
+         * Keep Home as the root of the navigation flow.
+         *
+         * When moving between navigation tabs,
+         * close the previous tab Activity.
+         */
+        if (
+                isTabScreen(activity)
+                        && !(activity instanceof HomeActivity)
+        ) {
+            activity.finish();
+        }
     }
 
-    private static String pageFor(
-            Class<? extends Activity> activityClass
+    /**
+     * Checks whether the current Activity
+     * is one of the bottom navigation screens.
+     */
+    private static boolean isTabScreen(
+            Activity activity
     ) {
 
-        if (activityClass == HomeActivity.class) {
-            return "home";
-        }
+        for (Tab tab : Tab.values()) {
 
-        if (activityClass == SearchActivity.class) {
-            return "discover";
-        }
-
-        if (activityClass == CreateTripActivity.class) {
-            return "ai";
-        }
-
-        if (activityClass == MyTripsActivity.class) {
-            return "trips";
-        }
-
-        if (activityClass == CreateProfileFirstStepActivity.class) {
-            return "profile";
-        }
-
-        return "";
-    }
-
-    private static void updateSelectedState(
-            View root,
-            String currentPage
-    ) {
-
-        setItemState(
-                root.findViewById(R.id.navHome),
-                root.findViewById(R.id.navHomeIcon),
-                root.findViewById(R.id.navHomeText),
-                "home".equals(currentPage),
-                false
-        );
-
-        setItemState(
-                root.findViewById(R.id.navDiscover),
-                root.findViewById(R.id.navDiscoverIcon),
-                root.findViewById(R.id.navDiscoverText),
-                "discover".equals(currentPage),
-                false
-        );
-
-        setItemState(
-                root.findViewById(R.id.navAi),
-                root.findViewById(R.id.navAiIcon),
-                root.findViewById(R.id.navAiText),
-                "ai".equals(currentPage),
-                true
-        );
-
-        setItemState(
-                root.findViewById(R.id.navTrips),
-                root.findViewById(R.id.navTripsIcon),
-                root.findViewById(R.id.navTripsText),
-                "trips".equals(currentPage),
-                false
-        );
-
-        setItemState(
-                root.findViewById(R.id.navProfile),
-                root.findViewById(R.id.navProfileIcon),
-                root.findViewById(R.id.navProfileText),
-                "profile".equals(currentPage),
-                false
-        );
-    }
-
-    private static void setItemState(
-            View item,
-            ImageView icon,
-            TextView text,
-            boolean selected,
-            boolean ai
-    ) {
-
-        if (item == null || icon == null || text == null) {
-            return;
-        }
-
-        int color = selected ? SELECTED : UNSELECTED;
-
-        icon.setColorFilter(color);
-        text.setTextColor(color);
-
-        if (ai) {
-
-            View parent = (View) icon.getParent();
-
-            if (parent != null) {
-                parent.setBackgroundResource(
-                        selected
-                                ? R.drawable.bg_nav_ai_selected
-                                : R.drawable.bg_nav_ai
-                );
+            if (tab.screen.isInstance(activity)) {
+                return true;
             }
-
-            icon.setColorFilter(WHITE);
-            text.setTextColor(
-                    selected ? SELECTED : UNSELECTED
-            );
         }
+
+        return false;
     }
 
-    public static void navigate(
-            Activity activity,
-            String page
+    /**
+     * Applies system navigation-bar inset
+     * without destroying the XML padding.
+     */
+    private static void applyBottomInset(
+            View bar
     ) {
 
-        switch (page) {
+        final int originalBottomPadding =
+                bar.getPaddingBottom();
 
-            case "home":
-                open(activity, HomeActivity.class, getCurrentPage(activity));
-                break;
+        ViewCompat.setOnApplyWindowInsetsListener(
+                bar,
+                (view, insets) -> {
 
-            case "discover":
-                open(activity, SearchActivity.class, getCurrentPage(activity));
-                break;
+                    int bottom =
+                            insets.getInsets(
+                                    WindowInsetsCompat.Type.systemBars()
+                            ).bottom;
 
-            case "ai":
-                open(activity, CreateTripActivity.class, getCurrentPage(activity));
-                break;
+                    view.setPadding(
+                            view.getPaddingLeft(),
+                            view.getPaddingTop(),
+                            view.getPaddingRight(),
+                            originalBottomPadding + bottom
+                    );
 
-            case "trips":
-                open(activity, TripDetailsActivity.class, getCurrentPage(activity));
-                break;
+                    return insets;
+                }
+        );
 
-            case "profile":
-                open(
-                        activity,
-                        CreateProfileFirstStepActivity.class,
-                        getCurrentPage(activity)
-                );
-                break;
-        }
-    }
-
-    private static String getCurrentPage(Activity activity) {
-
-        if (activity instanceof HomeActivity) {
-            return "home";
-        }
-
-        if (activity instanceof SearchActivity) {
-            return "discover";
-        }
-
-        if (activity instanceof CreateTripActivity) {
-            return "ai";
-        }
-
-        if (activity instanceof TripDetailsActivity) {
-            return "trips";
-        }
-
-        if (activity instanceof CreateProfileFirstStepActivity) {
-            return "profile";
-        }
-
-        return "";
+        ViewCompat.requestApplyInsets(bar);
     }
 }
