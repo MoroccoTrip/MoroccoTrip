@@ -200,7 +200,7 @@
         layout="@layout/view_bottom_navigation"
 
         android:layout_width="match_parent"
-        android:layout_height="89dp"
+        android:layout_height="78dp"
 
         android:clipChildren="false"
         android:clipToPadding="false" />

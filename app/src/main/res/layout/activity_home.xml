@@ -449,7 +449,7 @@
         layout="@layout/view_bottom_navigation"
 
         android:layout_width="0dp"
-        android:layout_height="200dp"
+        android:layout_height="78dp"
 
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
