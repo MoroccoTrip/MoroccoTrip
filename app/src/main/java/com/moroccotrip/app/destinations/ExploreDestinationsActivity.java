@@ -76,7 +76,7 @@ public class ExploreDestinationsActivity extends AppCompatActivity {
         String type = currentType();
 
         // Data comes from the shared PlaceRepository
-        List<Place> results = PlaceRepository.search(query, type);
+        List<Place> results = PlaceRepository.search(this,query, type);
         rvExplore.setAdapter(new PlaceAdapter(results));
 
         tvExploreEmpty.setVisibility(results.isEmpty()

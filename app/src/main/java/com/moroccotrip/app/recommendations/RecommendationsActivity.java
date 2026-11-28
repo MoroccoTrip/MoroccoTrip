@@ -33,41 +33,56 @@ public class RecommendationsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_recommendations);
 
         BottomNavigationManager.setup(this, "recommendation");
+        setupRecommendations();
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Trips may have changed on another screen
+        refreshButtons();
+    }
+
+    private void setupRecommendations() {
         adapter = new RecommendationAdapter(
-                RecommendationRepository.getRecommendations(), this::addToTrip);
+                RecommendationRepository.getRecommendations(this),
+                this::addToTrip);
 
         RecyclerView list = findViewById(R.id.rvRecommendations);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        // Trips may have changed, so refresh the "Added" buttons
-        adapter.notifyDataSetChanged();
-    }
-
     private void addToTrip(Place place) {
         Trip trip = TripRepository.getTripForNewPlaces();
 
         if (trip == null) {
-            // No open trip: preselect the place and let the user create one
-            TripSelection.add(place.getId());
-            showMessage("Create a trip to add " + place.getName());
-            startActivity(new Intent(this, CreateTripActivity.class));
+            createTripWith(place);
             return;
         }
 
-        TripDay day = TripRepository.addPlaceToTrip(trip, place);
+        TripDay day = TripRepository.addPlaceToTrip(this, trip, place);
+
         if (day == null) {
-            showMessage(place.getName() + " is already in " + trip.getName());
-            return;
+            showMessage(getString(R.string.recommendation_already_in_trip,
+                    place.getName(), trip.getName()));
+        } else {
+            showMessage(getString(R.string.recommendation_added_to_trip,
+                    place.getName(), trip.getName(), day.getDayNumber()));
         }
 
-        showMessage(place.getName() + " added to " + trip.getName()
-                + " (Day " + day.getDayNumber() + ")");
+        refreshButtons();
+    }
+
+    /** No open trip: preselects the place and opens trip creation. */
+    private void createTripWith(Place place) {
+        TripSelection.add(this, place.getId());
+        showMessage(getString(R.string.recommendation_create_trip, place.getName()));
+        startActivity(new Intent(this, CreateTripActivity.class));
+    }
+
+    private void refreshButtons() {
+        adapter.notifyDataSetChanged();
     }
 
     private void showMessage(String text) {

@@ -1,5 +1,7 @@
 package com.moroccotrip.app.trip;
 
+import android.content.Context;
+
 import com.moroccotrip.app.data.Place;
 import com.moroccotrip.app.data.PlaceRepository;
 
@@ -18,8 +20,8 @@ public final class TripSelection {
     private TripSelection() {}
 
     /** Returns false when the place is unknown or already selected. */
-    public static boolean add(String placeId) {
-        return PlaceRepository.getById(placeId) != null && PLACE_IDS.add(placeId);
+    public static boolean add(Context context ,String placeId) {
+        return PlaceRepository.getById(context ,placeId) != null && PLACE_IDS.add(placeId);
     }
 
     public static void remove(String placeId) {
@@ -31,9 +33,9 @@ public final class TripSelection {
     }
 
     /** Selected places, in the order they were added. */
-    public static List<Place> getPlaces() {
+    public static List<Place> getPlaces(Context context) {
         List<Place> places = new ArrayList<>();
-        for (String id : PLACE_IDS) places.add(PlaceRepository.getById(id));
+        for (String id : PLACE_IDS) places.add(PlaceRepository.getById(context, id));
         return places;
     }
 

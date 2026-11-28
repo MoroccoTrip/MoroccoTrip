@@ -35,10 +35,10 @@ public class ExperienceDetailsActivity extends BaseDetailsActivity {
 
     @Override
     protected void loadData() {
-        experience = PlaceRepository.getById(getIntent().getStringExtra(EXTRA_PLACE_ID));
+        experience = PlaceRepository.getById(this ,getIntent().getStringExtra(EXTRA_PLACE_ID));
 
         if (experience == null) {                                                    // TODO remove fallback
-            experience = PlaceRepository.getFirstOfType(Place.TYPE_ACTIVITY);        // TODO remove fallback
+            experience = PlaceRepository.getFirstOfType(this ,Place.TYPE_ACTIVITY);        // TODO remove fallback
         }
     }
 

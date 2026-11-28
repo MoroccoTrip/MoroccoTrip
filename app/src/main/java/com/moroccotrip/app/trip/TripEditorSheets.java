@@ -167,7 +167,7 @@ public final class TripEditorSheets {
             refresh[0] = () -> {
                 selectorContainer.removeAllViews();
                 String query = search.getText().toString().trim();
-                List<Place> places = PlaceRepository.search(query, null);
+                List<Place> places = PlaceRepository.search(context , query, null);
 
                 for (Place place : places) {
                     View row = createPlaceSelectorRow(context, place, selectorContainer);

@@ -62,10 +62,34 @@
     <string name="expenses_amount_0">0 DH</string>
     <string name="expenses_add_button">+ Add Expense</string>
 
+    <string name="recommendation_create_trip">Create a trip to add %1$s</string>
+    <string name="recommendation_already_in_trip">%1$s is already in %2$s</string>
+    <string name="recommendation_added_to_trip">%1$s added to %2$s (Day %3$d)</string>
+    <string name="recommendation_subtitle">%1$s · %2$s</string>
+    <string name="recommendation_rating">★ %1$s (%2$s reviews)</string>
+    <string name="recommendation_match">%1$s%% match for you</string>
+    <string name="recommendation_added">Added</string>
+    <string name="recommendation_add_to_trip">Add to Trip</string>
 
     <string name="nav_label_home">Home</string>
     <string name="nav_label_discover">Discover</string>
     <string name="nav_label_ai">AI</string>
     <string name="nav_label_trips">Trips</string>
     <string name="nav_label_recommendation">Recommendations</string>
+
+
+    <string name="search_filter_all">All</string>
+    <string name="search_filter_place">Place</string>
+    <string name="search_filter_activity">Activity</string>
+    <string name="search_filter_city">City</string>
+
+    <string name="search_noun_all">results</string>
+    <string name="search_noun_place">places</string>
+    <string name="search_noun_activity">activities</string>
+    <string name="search_noun_city">cities</string>
+
+    <string name="search_recommended">Recommended for you</string>
+    <string name="search_results">Results for \"%1$s\"</string>
+    <string name="search_no_results">No %1$s found for \"%2$s\"</string>
+    <string name="search_remove">Remove %1$s</string>
 </resources>

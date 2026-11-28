@@ -124,29 +124,26 @@
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
-                <EditText
-                    android:id="@+id/etSearch"
+                <TextView
+                    android:id="@+id/btnSearch"
 
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
 
-                    android:background="@null"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
 
                     android:drawableStart="@android:drawable/ic_menu_search"
                     android:drawablePadding="10dp"
 
-                    android:hint="Search places, cities, activities"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
 
-                    android:imeOptions="actionSearch"
-                    android:inputType="text"
-
-                    android:paddingHorizontal="14dp"
-
-                    android:textColor="#102A43"
-                    android:textColorHint="#829AB1"
-                    android:textSize="14sp"
-
-                    tools:ignore="Autofill" />
+                    android:text="Search places, cities, activities"
+                    android:textColor="#829AB1"
+                    android:textSize="14sp" />
 
             </com.google.android.material.card.MaterialCardView>
 
@@ -301,138 +298,52 @@
             <!-- POPULAR DESTINATIONS                                -->
             <!-- ================================================= -->
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPopular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false" />
+
+
+            <!-- ================================================= -->
+            <!-- RECOMMENDED FOR YOU                                 -->
+            <!-- ================================================= -->
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-
-                android:layout_marginTop="12dp"
-
-                android:baselineAligned="false"
+                android:layout_marginTop="24dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-
-                <!-- ================================================= -->
-                <!-- MARRAKECH                                         -->
-                <!-- ================================================= -->
-
-                <LinearLayout
-                    android:id="@+id/itemMarrakech"
-
+                <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-
-                    android:layout_marginEnd="7dp"
                     android:layout_weight="1"
+                    android:text="Recommended for you"
+                    android:textColor="#102A43"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-                    android:orientation="vertical">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="115dp"
-
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="1dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-
-                            android:contentDescription="Marrakech"
-
-                            android:scaleType="centerCrop"
-
-                            android:src="@drawable/img_marrakech" />
-
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_marginTop="8dp"
-
-                        android:text="Marrakech"
-
-                        android:textColor="#102A43"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_marginTop="2dp"
-
-                        android:text="★ 4.8 (1.2k)"
-
-                        android:textColor="#163A5F"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-
-                <!-- ================================================= -->
-                <!-- AGADIR                                            -->
-                <!-- ================================================= -->
-
-                <LinearLayout
-                    android:id="@+id/itemAgadir"
-
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/tvSeeAllRecommended"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-
-                    android:layout_marginStart="7dp"
-                    android:layout_weight="1"
-
-                    android:orientation="vertical">
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="115dp"
-
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="1dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-
-                            android:contentDescription="Agadir"
-
-                            android:scaleType="centerCrop"
-
-                            android:src="@drawable/img_agadir" />
-
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_marginTop="8dp"
-
-                        android:text="Agadir"
-
-                        android:textColor="#102A43"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-
-                        android:layout_marginTop="2dp"
-
-                        android:text="★ 4.8 (1.4k)"
-
-                        android:textColor="#163A5F"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
+                    android:padding="4dp"
+                    android:text="See all"
+                    android:textColor="#163A5F"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRecommended"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
 

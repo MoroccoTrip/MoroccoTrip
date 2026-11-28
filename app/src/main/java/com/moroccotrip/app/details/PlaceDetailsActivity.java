@@ -35,10 +35,10 @@ public class PlaceDetailsActivity extends BaseDetailsActivity {
 
     @Override
     protected void loadData() {
-        place = PlaceRepository.getById(getIntent().getStringExtra(EXTRA_PLACE_ID));
+        place = PlaceRepository.getById(this, getIntent().getStringExtra(EXTRA_PLACE_ID));
 
         if (place == null) {                                                // TODO remove fallback
-            place = PlaceRepository.getFirstOfType(Place.TYPE_PLACE);       // TODO remove fallback
+            place = PlaceRepository.getFirstOfType(this,Place.TYPE_PLACE);       // TODO remove fallback
         }
     }
 

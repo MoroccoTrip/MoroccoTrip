@@ -37,7 +37,7 @@ public class PopularDestinationsActivity extends AppCompatActivity {
         super.onResume();
 
         // Places come from the shared PlaceRepository, best rated first
-        List<Place> places = new ArrayList<>(PlaceRepository.getAll());
+        List<Place> places = new ArrayList<>(PlaceRepository.getPopular(this));
         places.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
 
         rvPopularDestinations.setAdapter(new PlaceAdapter(places));

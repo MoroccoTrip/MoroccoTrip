@@ -9,7 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
-import com.moroccotrip.app.HomeActivity;
+import com.moroccotrip.app.home.HomeActivity;
 import com.moroccotrip.app.R;
 
 public class LoginActivity extends AppCompatActivity {

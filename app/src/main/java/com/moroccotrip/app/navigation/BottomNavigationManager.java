@@ -16,12 +16,12 @@ import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.moroccotrip.app.HomeActivity;
+import com.moroccotrip.app.home.HomeActivity;
 import com.moroccotrip.app.R;
+import com.moroccotrip.app.assistant.AiAssistantActivity;
 import com.moroccotrip.app.drip_profile.ProfileSummaryActivity;
 import com.moroccotrip.app.recommendations.RecommendationsActivity;
 import com.moroccotrip.app.search.SearchActivity;
-import com.moroccotrip.app.trip.CreateTripActivity;
 import com.moroccotrip.app.trip.MyTripsActivity;
 
 public final class BottomNavigationManager {
@@ -49,7 +49,7 @@ public final class BottomNavigationManager {
         AI(
                 "ai",
                 R.id.navAi,
-                CreateTripActivity.class
+                AiAssistantActivity.class
         ),
 
         TRIPS(

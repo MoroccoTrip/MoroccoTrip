@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
-import com.moroccotrip.app.HomeActivity;
+import com.moroccotrip.app.home.HomeActivity;
 import com.moroccotrip.app.R;
 
 public class WelcomeActivity extends AppCompatActivity {

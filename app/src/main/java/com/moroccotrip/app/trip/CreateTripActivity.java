@@ -87,7 +87,7 @@ public class CreateTripActivity extends AppCompatActivity {
     }
 
     private void loadPlaces() {
-        List<Place> places = PlaceRepository.search("", null);
+        List<Place> places = PlaceRepository.search(this, "", null);
 
         if (places == null) {
             places = new ArrayList<>();
@@ -98,7 +98,7 @@ public class CreateTripActivity extends AppCompatActivity {
     }
 
     private void updateSelectedPlacesCount() {
-        int count = TripSelection.getPlaces().size();
+        int count = TripSelection.getPlaces(this).size();
         selectedPlacesCount.setText(
                 count + " place" + (count == 1 ? "" : "s") + " selected"
         );
@@ -131,7 +131,7 @@ public class CreateTripActivity extends AppCompatActivity {
                 destinationSpinner.getSelectedItem().toString(),
                 dates,
                 TripFormats.parseAmount(textOf(budgetInput), 0),
-                TripSelection.getPlaces()
+                TripSelection.getPlaces(this)
         );
 
         TripSelection.clear();

@@ -60,7 +60,7 @@ public class SelectPlacesActivity extends AppCompatActivity {
 
     private void showPlaces(String query) {
         placesContainer.removeAllViews();
-        for (Place place : PlaceRepository.search(query, null)) {
+        for (Place place : PlaceRepository.search(this ,query, null)) {
             placesContainer.addView(createRow(place));
         }
     }
@@ -76,7 +76,7 @@ public class SelectPlacesActivity extends AppCompatActivity {
             if (TripSelection.contains(place.getId())) {
                 TripSelection.remove(place.getId());
             } else {
-                TripSelection.add(place.getId());
+                TripSelection.add(this ,place.getId());
             }
             check.setChecked(TripSelection.contains(place.getId()));
             updateDoneButton();
@@ -85,6 +85,6 @@ public class SelectPlacesActivity extends AppCompatActivity {
     }
 
     private void updateDoneButton() {
-        doneButton.setText("Done (" + TripSelection.getPlaces().size() + " selected)");
+        doneButton.setText("Done (" + TripSelection.getPlaces(this).size() + " selected)");
     }
 }

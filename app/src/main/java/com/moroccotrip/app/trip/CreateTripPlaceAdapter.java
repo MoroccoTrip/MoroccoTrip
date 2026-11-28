@@ -6,6 +6,7 @@
  */
 package com.moroccotrip.app.trip;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -82,24 +83,23 @@ public class CreateTripPlaceAdapter
                 TripSelection.contains(place.getId())
         );
 
-        holder.itemView.setOnClickListener(v -> toggle(place));
-        holder.placeCheck.setOnClickListener(v -> toggle(place));
+        holder.itemView.setOnClickListener(
+                v -> toggle(v.getContext(), place));
+
+        holder.placeCheck.setOnClickListener(
+                v -> toggle(v.getContext(), place));
     }
 
-    private void toggle(Place place) {
+    private void toggle(Context context, Place place) {
+
         if (TripSelection.contains(place.getId())) {
             TripSelection.remove(place.getId());
         } else {
-            TripSelection.add(place.getId());
+            TripSelection.add(context, place.getId());
         }
 
         notifyDataSetChanged();
-
-        if (listener != null) {
-            listener.onSelectionChanged();
-        }
     }
-
     @Override
     public int getItemCount() {
         return places.size();
