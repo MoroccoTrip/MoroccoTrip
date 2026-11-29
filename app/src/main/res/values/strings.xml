@@ -92,4 +92,26 @@
     <string name="search_results">Results for \"%1$s\"</string>
     <string name="search_no_results">No %1$s found for \"%2$s\"</string>
     <string name="search_remove">Remove %1$s</string>
+
+
+
+    <string name="ai_title">MoroccoTrip AI</string>
+    <string name="ai_subtitle">Your travel assistant</string>
+    <string name="ai_intro">A local perspective, whenever you need it.</string>
+    <string name="ai_back">Back</string>
+    <string name="ai_send">Send</string>
+    <string name="ai_input_hint">Ask about your trip...</string>
+    <string name="ai_empty_question">Please type a question</string>
+    <string name="ai_prompt_1">What should I visit in Marrakech?</string>
+    <string name="ai_prompt_2">Find activities under 300 DH</string>
+    <string name="ai_prompt_3">Change my Day 2</string>
+    <string name="ai_prompt_4">Where can I eat Moroccan food?</string>
+    <string name="ai_prompt_5">What can I do near me?</string>
+    <string name="ai_sample_question">Give me activities for tomorrow under 500 DH.</string>
+    <string name="ai_reply_marrakech">Visit Jardin Majorelle, Bahia Palace, and Koutoubia Mosque.</string>
+    <string name="ai_reply_budget">You can visit Ben Youssef Madrasa (70 DH) and explore the souks.</string>
+    <string name="ai_reply_day_two">Day 2 can start with Atlas Mountains in the morning and a traditional dinner.</string>
+    <string name="ai_reply_food">Try traditional tagine, couscous, and mint tea in the medina.</string>
+    <string name="ai_reply_default">Here are 3 activities that match your budget. Together, they cost 450 DH.</string>
+
 </resources>

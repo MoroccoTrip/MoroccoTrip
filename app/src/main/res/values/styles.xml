@@ -54,4 +54,18 @@
         <item name="android:textSize">9sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+
+        <style name="AiPromptButton">
+            <item name="android:layout_width">match_parent</item>
+            <item name="android:layout_height">wrap_content</item>
+            <item name="android:minHeight">48dp</item>
+            <item name="android:gravity">start|center_vertical</item>
+            <item name="android:textAllCaps">false</item>
+            <item name="android:textColor">#102A43</item>
+            <item name="android:textSize">13sp</item>
+            <item name="backgroundTint">#FFFFFF</item>
+            <item name="cornerRadius">12dp</item>
+        </style>
+
 </resources>

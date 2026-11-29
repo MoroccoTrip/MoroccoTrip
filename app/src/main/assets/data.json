@@ -2,239 +2,325 @@
   "places": [
     {
       "id": "jemaa_el_fnaa",
-      "name": "Jemaa el-Fnaa",
+      "name": "Place Jemaa el-Fna",
       "city": "Marrakech",
       "type": "PLACE",
-      "tags": "Culture · Market",
+      "tags": "Culture · Marché",
       "rating": 4.7,
       "reviewCount": 328,
-      "price": "Free entry",
-      "about": "The heart of Marrakech comes alive with storytellers, market stalls and the aromas of Moroccan cooking. Arrive before sunset to watch the square transform.",
-      "info": ["Open daily · Most lively from 16:00", "Allow 1–2 hours for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Le cœur de Marrakech s'anime au rythme des conteurs, des étals du marché et des parfums de la cuisine marocaine. Arrivez avant le coucher du soleil pour voir la place se transformer.",
+      "info": [
+        "Ouvert tous les jours · Très animé dès 16:00",
+        "Prévoyez 1 à 2 heures de visite."
+      ],
       "image": "jemaa_elfnaa",
-      "gallery": ["jemaa_elfnaa", "bahia_palace", "majorelle_garden", "chefchaouen"]
+      "gallery": [
+        "jemaa_elfnaa",
+        "bahia_palace",
+        "majorelle_garden",
+        "chefchaouen"
+      ]
     },
     {
       "id": "bahia_palace",
-      "name": "Bahia Palace",
+      "name": "Palais de la Bahia",
       "city": "Marrakech",
       "type": "PLACE",
-      "tags": "Culture · Palace",
+      "tags": "Culture · Palais",
       "rating": 4.8,
       "reviewCount": 516,
       "price": "70 DH",
-      "about": "A 19th-century palace of painted ceilings, zellige tiles and quiet courtyards, built to be the greatest palace of its time.",
-      "info": ["Open daily · 09:00 – 17:00", "Allow 1 hour for your visit."],
+      "about": "Un palais du XIXe siècle aux plafonds peints, aux zelliges et aux cours paisibles, conçu pour être le plus beau de son époque.",
+      "info": [
+        "Ouvert tous les jours · 09:00 – 17:00",
+        "Prévoyez 1 heure de visite."
+      ],
       "image": "bahia_palace",
-      "gallery": ["bahia_palace", "jemaa_elfnaa"]
+      "gallery": [
+        "bahia_palace",
+        "jemaa_elfnaa"
+      ]
     },
     {
       "id": "majorelle_garden",
-      "name": "Majorelle Garden",
+      "name": "Jardin Majorelle",
       "city": "Marrakech",
       "type": "PLACE",
-      "tags": "Garden · Art",
+      "tags": "Jardin · Art",
       "rating": 4.6,
       "reviewCount": 721,
       "price": "150 DH",
-      "about": "A cobalt-blue villa surrounded by cacti, bamboo and fountains, once the home of the painter Jacques Majorelle.",
-      "info": ["Open daily · 08:00 – 18:00", "Go early to avoid the queues."],
+      "about": "Une villa bleu cobalt entourée de cactus, de bambous et de fontaines, ancienne demeure du peintre Jacques Majorelle.",
+      "info": [
+        "Ouvert tous les jours · 08:00 – 18:00",
+        "Venez tôt pour éviter les files d'attente."
+      ],
       "image": "majorelle_garden",
-      "gallery": ["majorelle_garden", "chefchaouen"]
+      "gallery": [
+        "majorelle_garden",
+        "chefchaouen"
+      ]
     },
     {
       "id": "desert_quad_adventure",
-      "name": "Desert Quad Adventure",
+      "name": "Aventure en quad dans le désert",
       "city": "Marrakech",
       "type": "ACTIVITY",
-      "tags": "Adventure · Desert",
+      "tags": "Aventure · Désert",
       "rating": 4.9,
       "reviewCount": 156,
-      "price": "400 DH / person",
-      "about": "Ride a quad through the rocky desert outside Marrakech and finish with mint tea in a Berber camp.",
-      "info": ["Duration: 3 hours", "Available times: 09:00 – 15:00"],
+      "price": "400 DH / personne",
+      "about": "Parcourez en quad le désert rocheux près de Marrakech et terminez par un thé à la menthe dans un campement berbère.",
+      "info": [
+        "Durée : 3 heures",
+        "Horaires disponibles : 09:00 – 15:00"
+      ],
       "image": "jemaa_elfnaa",
       "gallery": []
     },
     {
       "id": "hassan_ii_mosque",
-      "name": "Hassan II Mosque",
+      "name": "Mosquée Hassan II",
       "city": "Casablanca",
       "type": "PLACE",
-      "tags": "Culture · Mosque",
+      "tags": "Culture · Mosquée",
       "rating": 4.9,
       "reviewCount": 1240,
       "price": "130 DH",
-      "about": "A monumental mosque on the Atlantic shore, famous for its towering minaret and detailed Moroccan craftsmanship.",
-      "info": ["Guided visits at set times", "Allow 1 hour for your visit."],
+      "about": "Une mosquée monumentale au bord de l'Atlantique, célèbre pour son haut minaret et la finesse de l'artisanat marocain.",
+      "info": [
+        "Visites guidées à heures fixes",
+        "Prévoyez 1 heure de visite."
+      ],
       "image": "hassan_ii_mosque",
-      "gallery": ["hassan_ii_mosque"]
+      "gallery": [
+        "hassan_ii_mosque"
+      ]
     },
     {
       "id": "habous_quarter",
-      "name": "Habous Quarter",
+      "name": "Quartier des Habous",
       "city": "Casablanca",
       "type": "PLACE",
-      "tags": "Culture · Market",
+      "tags": "Culture · Marché",
       "rating": 4.5,
       "reviewCount": 387,
-      "price": "Free entry",
-      "about": "A neighbourhood of stone arcades, craft shops, bookshops and pastry makers that blends Moroccan and French design.",
-      "info": ["Shops usually open 09:00 – 19:00", "Allow 1–2 hours for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Un quartier d'arcades en pierre, de boutiques d'artisanat, de librairies et de pâtisseries qui mêle styles marocain et français.",
+      "info": [
+        "Boutiques généralement ouvertes 09:00 – 19:00",
+        "Prévoyez 1 à 2 heures de visite."
+      ],
       "image": "habous_quarter",
-      "gallery": ["habous_quarter"]
+      "gallery": [
+        "habous_quarter"
+      ]
     },
     {
       "id": "ain_diab_surf",
-      "name": "Ain Diab Surf Lesson",
+      "name": "Cours de surf à Aïn Diab",
       "city": "Casablanca",
       "type": "ACTIVITY",
-      "tags": "Adventure · Beach",
+      "tags": "Aventure · Plage",
       "rating": 4.6,
       "reviewCount": 168,
-      "price": "250 DH / person",
-      "about": "Learn to surf with an instructor on the Ain Diab beach, along the Casablanca Corniche.",
-      "info": ["Duration: 2 hours", "Available times: 09:00 – 17:00"],
+      "price": "250 DH / personne",
+      "about": "Apprenez le surf avec un moniteur sur la plage d'Aïn Diab, le long de la corniche de Casablanca.",
+      "info": [
+        "Durée : 2 heures",
+        "Horaires disponibles : 09:00 – 17:00"
+      ],
       "image": "ain_diab_surf",
-      "gallery": ["ain_diab_surf"]
+      "gallery": [
+        "ain_diab_surf"
+      ]
     },
     {
       "id": "hassan_tower",
-      "name": "Hassan Tower",
+      "name": "Tour Hassan",
       "city": "Rabat",
       "type": "PLACE",
       "tags": "Culture · Monument",
       "rating": 4.7,
       "reviewCount": 864,
-      "price": "Free entry",
-      "about": "The unfinished 12th-century minaret stands among rows of columns, facing the Mausoleum of Mohammed V.",
-      "info": ["Open daily · 09:00 – 18:00", "Allow 1 hour for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Le minaret inachevé du XIIe siècle se dresse parmi les colonnes, face au mausolée Mohammed V.",
+      "info": [
+        "Ouvert tous les jours · 09:00 – 18:00",
+        "Prévoyez 1 heure de visite."
+      ],
       "image": "hassan_tower",
-      "gallery": ["hassan_tower"]
+      "gallery": [
+        "hassan_tower"
+      ]
     },
     {
       "id": "kasbah_udayas",
-      "name": "Kasbah of the Udayas",
+      "name": "Kasbah des Oudayas",
       "city": "Rabat",
       "type": "PLACE",
       "tags": "Culture · Kasbah",
       "rating": 4.8,
       "reviewCount": 635,
-      "price": "Free entry",
-      "about": "Blue and white lanes, a quiet garden and wide views over the ocean and the Bou Regreg river.",
-      "info": ["Open daily", "Allow 1–2 hours for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Des ruelles bleues et blanches, un jardin paisible et de larges vues sur l'océan et le fleuve Bouregreg.",
+      "info": [
+        "Ouvert tous les jours",
+        "Prévoyez 1 à 2 heures de visite."
+      ],
       "image": "kasbah_udayas",
-      "gallery": ["kasbah_udayas"]
+      "gallery": [
+        "kasbah_udayas"
+      ]
     },
     {
       "id": "bou_regreg_boat",
-      "name": "Bou Regreg Boat Ride",
+      "name": "Balade en barque sur le Bouregreg",
       "city": "Rabat",
       "type": "ACTIVITY",
-      "tags": "River · Relax",
+      "tags": "Fleuve · Détente",
       "rating": 4.4,
       "reviewCount": 142,
-      "price": "40 DH / person",
-      "about": "Cross the river between Rabat and Salé in a small boat and enjoy the view of the kasbah.",
-      "info": ["Duration: 30 minutes", "Best at sunset"],
+      "price": "40 DH / personne",
+      "about": "Traversez le fleuve entre Rabat et Salé en petite barque et profitez de la vue sur la kasbah.",
+      "info": [
+        "Durée : 30 minutes",
+        "Idéal au coucher du soleil"
+      ],
       "image": "bou_regreg_boat",
-      "gallery": ["bou_regreg_boat"]
+      "gallery": [
+        "bou_regreg_boat"
+      ]
     },
     {
       "id": "caves_of_hercules",
-      "name": "Caves of Hercules",
-      "city": "Tangier",
+      "name": "Grottes d'Hercule",
+      "city": "Tanger",
       "type": "PLACE",
-      "tags": "Nature · Legend",
+      "tags": "Nature · Légende",
       "rating": 4.5,
       "reviewCount": 598,
       "price": "80 DH",
-      "about": "Sea caves linked to the legend of Hercules, known for an opening to the ocean shaped like the map of Africa.",
-      "info": ["Open daily · 09:00 – 18:00", "Allow 45 minutes for your visit."],
+      "about": "Des grottes marines liées à la légende d'Hercule, connues pour leur ouverture sur l'océan en forme de carte d'Afrique.",
+      "info": [
+        "Ouvert tous les jours · 09:00 – 18:00",
+        "Prévoyez 45 minutes de visite."
+      ],
       "image": "caves_of_hercules",
-      "gallery": ["caves_of_hercules"]
+      "gallery": [
+        "caves_of_hercules"
+      ]
     },
     {
       "id": "cap_spartel",
       "name": "Cap Spartel",
-      "city": "Tangier",
+      "city": "Tanger",
       "type": "PLACE",
-      "tags": "Nature · Lighthouse",
+      "tags": "Nature · Phare",
       "rating": 4.7,
       "reviewCount": 473,
-      "price": "Free entry",
-      "about": "A headland with a historic lighthouse, where the Atlantic meets the entrance to the Strait of Gibraltar.",
-      "info": ["Open daily", "Best at sunset"],
+      "price": "Entrée gratuite",
+      "about": "Un promontoire doté d'un phare historique, là où l'Atlantique rencontre l'entrée du détroit de Gibraltar.",
+      "info": [
+        "Ouvert tous les jours",
+        "Idéal au coucher du soleil"
+      ],
       "image": "cap_spartel",
-      "gallery": ["cap_spartel"]
+      "gallery": [
+        "cap_spartel"
+      ]
     },
     {
       "id": "tangier_medina_tour",
-      "name": "Tangier Medina Tour",
-      "city": "Tangier",
+      "name": "Visite de la médina de Tanger",
+      "city": "Tanger",
       "type": "ACTIVITY",
-      "tags": "Culture · Walking Tour",
+      "tags": "Culture · Visite à pied",
       "rating": 4.8,
       "reviewCount": 211,
-      "price": "150 DH / person",
-      "about": "Walk with a local guide through the medina and the kasbah, with stops at markets and viewpoints.",
-      "info": ["Duration: 2 hours", "Available times: 10:00 – 17:00"],
+      "price": "150 DH / personne",
+      "about": "Parcourez la médina et la kasbah avec un guide local, avec des arrêts aux marchés et aux points de vue.",
+      "info": [
+        "Durée : 2 heures",
+        "Horaires disponibles : 10:00 – 17:00"
+      ],
       "image": "tangier_medina_tour",
-      "gallery": ["tangier_medina_tour"]
+      "gallery": [
+        "tangier_medina_tour"
+      ]
     },
     {
       "id": "chouara_tannery",
-      "name": "Chouara Tannery",
-      "city": "Fes",
+      "name": "Tannerie Chouara",
+      "city": "Fès",
       "type": "PLACE",
-      "tags": "Culture · Craft",
+      "tags": "Culture · Artisanat",
       "rating": 4.6,
       "reviewCount": 802,
-      "price": "Free entry",
-      "about": "Watch leather being dyed by hand in stone vats at one of the oldest tanneries in Fes, seen from nearby terraces.",
-      "info": ["Best visited in the morning", "Terrace shops may expect a tip."],
+      "price": "Entrée gratuite",
+      "about": "Observez la teinture du cuir à la main dans des cuves en pierre, dans l'une des plus anciennes tanneries de Fès, depuis les terrasses voisines.",
+      "info": [
+        "Visite conseillée le matin",
+        "Un pourboire peut être attendu aux terrasses."
+      ],
       "image": "chouara_tannery",
-      "gallery": ["chouara_tannery"]
+      "gallery": [
+        "chouara_tannery"
+      ]
     },
     {
       "id": "al_attarine_madrasa",
-      "name": "Al-Attarine Madrasa",
-      "city": "Fes",
+      "name": "Médersa Al-Attarine",
+      "city": "Fès",
       "type": "PLACE",
       "tags": "Culture · Architecture",
       "rating": 4.8,
       "reviewCount": 457,
       "price": "20 DH",
-      "about": "A 14th-century school decorated with carved cedar wood, fine plasterwork and zellige tiles.",
-      "info": ["Open daily · 09:00 – 17:00", "Allow 30 minutes for your visit."],
+      "about": "Une école du XIVe siècle ornée de bois de cèdre sculpté, de plâtre finement ciselé et de zelliges.",
+      "info": [
+        "Ouvert tous les jours · 09:00 – 17:00",
+        "Prévoyez 30 minutes de visite."
+      ],
       "image": "al_attarine_madrasa",
-      "gallery": ["al_attarine_madrasa"]
+      "gallery": [
+        "al_attarine_madrasa"
+      ]
     },
     {
       "id": "fes_pottery_workshop",
-      "name": "Fes Pottery Workshop",
-      "city": "Fes",
+      "name": "Atelier de poterie à Fès",
+      "city": "Fès",
       "type": "ACTIVITY",
-      "tags": "Craft · Art",
+      "tags": "Artisanat · Art",
       "rating": 4.7,
       "reviewCount": 134,
-      "price": "200 DH / person",
-      "about": "Meet local artisans, see how zellige and blue pottery are made, and try painting your own piece.",
-      "info": ["Duration: 2 hours", "Available times: 09:00 – 16:00"],
+      "price": "200 DH / personne",
+      "about": "Rencontrez des artisans, découvrez la fabrication du zellige et de la poterie bleue, et peignez votre propre pièce.",
+      "info": [
+        "Durée : 2 heures",
+        "Horaires disponibles : 09:00 – 16:00"
+      ],
       "image": "fes_pottery_workshop",
-      "gallery": ["fes_pottery_workshop"]
+      "gallery": [
+        "fes_pottery_workshop"
+      ]
     },
     {
       "id": "chefchaouen",
       "name": "Chefchaouen",
       "city": "Chefchaouen",
       "type": "CITY",
-      "tags": "Blue City · Culture",
+      "tags": "Ville bleue · Culture",
       "rating": 4.9,
       "reviewCount": 942,
       "price": null,
-      "about": "The blue-washed mountain town of the Rif, made for slow walks through narrow lanes and long coffee breaks.",
-      "info": ["Best visited: spring and autumn", "Allow 1–2 days."],
+      "about": "La ville bleue des montagnes du Rif, idéale pour flâner dans les ruelles et prendre de longues pauses café.",
+      "info": [
+        "Meilleure période : printemps et automne",
+        "Prévoyez 1 à 2 jours."
+      ],
       "image": "chefchaouen",
       "gallery": []
     },
@@ -243,83 +329,151 @@
       "name": "Ras El Maa",
       "city": "Chefchaouen",
       "type": "PLACE",
-      "tags": "Nature · Water",
+      "tags": "Nature · Eau",
       "rating": 4.5,
       "reviewCount": 276,
-      "price": "Free entry",
-      "about": "A fresh mountain spring at the edge of the medina, with small cafés beside the running water.",
-      "info": ["Open daily", "Allow 45 minutes for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Une source de montagne fraîche à l'entrée de la médina, avec de petits cafés au bord de l'eau.",
+      "info": [
+        "Ouvert tous les jours",
+        "Prévoyez 45 minutes de visite."
+      ],
       "image": "ras_el_maa",
-      "gallery": ["ras_el_maa"]
+      "gallery": [
+        "ras_el_maa"
+      ]
     },
     {
       "id": "akchour_hike",
-      "name": "Akchour Waterfalls Hike",
+      "name": "Randonnée aux cascades d'Akchour",
       "city": "Chefchaouen",
       "type": "ACTIVITY",
-      "tags": "Adventure · Hiking",
+      "tags": "Aventure · Randonnée",
       "rating": 4.8,
       "reviewCount": 319,
-      "price": "200 DH / person",
-      "about": "Hike through a green valley in the Rif mountains to waterfalls and clear natural pools.",
-      "info": ["Duration: 5–6 hours", "Wear good walking shoes."],
+      "price": "200 DH / personne",
+      "about": "Randonnez dans une vallée verdoyante du Rif jusqu'aux cascades et aux bassins naturels d'eau claire.",
+      "info": [
+        "Durée : 5 à 6 heures",
+        "Portez de bonnes chaussures de marche."
+      ],
       "image": "akchour_hike",
-      "gallery": ["akchour_hike"]
+      "gallery": [
+        "akchour_hike"
+      ]
     },
     {
       "id": "desert_camel_experience",
-      "name": "Desert Camel Experience",
+      "name": "Balade à dos de dromadaire",
       "city": "Merzouga",
       "type": "ACTIVITY",
-      "tags": "Adventure",
+      "tags": "Aventure",
       "rating": 4.9,
       "reviewCount": 245,
-      "price": "250 DH / person",
-      "about": "Follow the dunes at sunset on a guided camel ride through Erg Chebbi. Pause for mint tea and wide-open views.",
-      "info": ["Duration: 2 hours", "Available times: 09:00 – 16:30"],
+      "price": "250 DH / personne",
+      "about": "Suivez les dunes de l'Erg Chebbi au coucher du soleil lors d'une balade guidée à dos de dromadaire. Faites une pause thé à la menthe face aux grands espaces.",
+      "info": [
+        "Durée : 2 heures",
+        "Horaires disponibles : 09:00 – 16:30"
+      ],
       "image": "majorelle_garden",
-      "gallery": ["majorelle_garden", "jemaa_elfnaa", "chefchaouen", "bahia_palace"]
+      "gallery": [
+        "majorelle_garden",
+        "jemaa_elfnaa",
+        "chefchaouen",
+        "bahia_palace"
+      ]
     },
     {
       "id": "erg_chebbi_dunes",
-      "name": "Erg Chebbi Dunes",
+      "name": "Dunes de l'Erg Chebbi",
       "city": "Merzouga",
       "type": "PLACE",
-      "tags": "Desert · Nature",
+      "tags": "Désert · Nature",
       "rating": 4.9,
       "reviewCount": 688,
-      "price": "Free entry",
-      "about": "Tall orange sand dunes at the edge of the Sahara, at their most beautiful at sunrise and sunset.",
-      "info": ["Best visited: autumn to spring", "Bring water and sun protection."],
+      "price": "Entrée gratuite",
+      "about": "De hautes dunes orangées aux portes du Sahara, magnifiques au lever et au coucher du soleil.",
+      "info": [
+        "Meilleure période : de l'automne au printemps",
+        "Prévoyez de l'eau et une protection solaire."
+      ],
       "image": "erg_chebbi_dunes",
-      "gallery": ["erg_chebbi_dunes"]
+      "gallery": [
+        "erg_chebbi_dunes"
+      ]
     },
     {
       "id": "dayet_srji_lake",
-      "name": "Dayet Srji Lake",
+      "name": "Lac Dayet Srji",
       "city": "Merzouga",
       "type": "PLACE",
-      "tags": "Nature · Birds",
+      "tags": "Nature · Oiseaux",
       "rating": 4.3,
       "reviewCount": 97,
-      "price": "Free entry",
-      "about": "A seasonal desert lake near Merzouga where flamingos and other birds can be seen when there is water.",
-      "info": ["Water depends on the season", "Allow 1 hour for your visit."],
+      "price": "Entrée gratuite",
+      "about": "Un lac désertique saisonnier près de Merzouga où l'on peut voir des flamants roses et d'autres oiseaux quand il y a de l'eau.",
+      "info": [
+        "La présence d'eau dépend de la saison",
+        "Prévoyez 1 heure de visite."
+      ],
       "image": "dayet_srji_lake",
-      "gallery": ["dayet_srji_lake"]
+      "gallery": [
+        "dayet_srji_lake"
+      ]
     }
   ],
   "recommendations": [
-    { "placeId": "jemaa_el_fnaa", "matchPercent": 92, "reason": "Matches your interest in culture and fits your budget." },
-    { "placeId": "majorelle_garden", "matchPercent": 89, "reason": "Great fit if you like gardens and art." },
-    { "placeId": "hassan_ii_mosque", "matchPercent": 88, "reason": "A must-see landmark for architecture lovers." },
-    { "placeId": "al_attarine_madrasa", "matchPercent": 87, "reason": "Rich craftsmanship at a low price." },
-    { "placeId": "desert_camel_experience", "matchPercent": 86, "reason": "A calm desert adventure at sunset." },
-    { "placeId": "kasbah_udayas", "matchPercent": 85, "reason": "Quiet lanes and sea views with free entry." },
-    { "placeId": "bahia_palace", "matchPercent": 84, "reason": "Highlights Moroccan architecture within your budget." },
-    { "placeId": "tangier_medina_tour", "matchPercent": 83, "reason": "A good way to discover local culture with a guide." },
-    { "placeId": "chefchaouen", "matchPercent": 82, "reason": "Ideal for slow walks and mountain views." },
-    { "placeId": "desert_quad_adventure", "matchPercent": 80, "reason": "For travellers who want some action." }
+    {
+      "placeId": "jemaa_el_fnaa",
+      "matchPercent": 92,
+      "reason": "Correspond à votre intérêt pour la culture et à votre budget."
+    },
+    {
+      "placeId": "majorelle_garden",
+      "matchPercent": 89,
+      "reason": "Parfait si vous aimez les jardins et l'art."
+    },
+    {
+      "placeId": "hassan_ii_mosque",
+      "matchPercent": 88,
+      "reason": "Un monument incontournable pour les amateurs d'architecture."
+    },
+    {
+      "placeId": "al_attarine_madrasa",
+      "matchPercent": 87,
+      "reason": "Un artisanat riche à petit prix."
+    },
+    {
+      "placeId": "desert_camel_experience",
+      "matchPercent": 86,
+      "reason": "Une aventure paisible dans le désert au coucher du soleil."
+    },
+    {
+      "placeId": "kasbah_udayas",
+      "matchPercent": 85,
+      "reason": "Ruelles calmes et vue sur la mer, entrée gratuite."
+    },
+    {
+      "placeId": "bahia_palace",
+      "matchPercent": 84,
+      "reason": "Met en valeur l'architecture marocaine dans votre budget."
+    },
+    {
+      "placeId": "tangier_medina_tour",
+      "matchPercent": 83,
+      "reason": "Une belle façon de découvrir la culture locale avec un guide."
+    },
+    {
+      "placeId": "chefchaouen",
+      "matchPercent": 82,
+      "reason": "Idéal pour les balades tranquilles et les paysages de montagne."
+    },
+    {
+      "placeId": "desert_quad_adventure",
+      "matchPercent": 80,
+      "reason": "Pour les voyageurs en quête d'action."
+    }
   ],
   "popular": [
     "jemaa_el_fnaa",
@@ -332,40 +486,99 @@
   ],
   "trips": [
     {
-      "name": "Blue City Weekend",
+      "name": "Week-end dans la ville bleue",
       "destination": "Chefchaouen",
       "startInDays": 14,
       "dayCount": 2,
       "budget": 1500,
       "spent": 0,
-      "days": [["chefchaouen"]]
+      "days": [
+        [
+          "chefchaouen"
+        ]
+      ]
     },
     {
-      "name": "Sahara Desert Escape",
+      "name": "Évasion dans le Sahara",
       "destination": "Merzouga",
       "startInDays": 45,
       "dayCount": 3,
       "budget": 2200,
       "spent": 0,
-      "days": [[], ["desert_camel_experience"]]
+      "days": [
+        [],
+        [
+          "desert_camel_experience"
+        ]
+      ]
     },
     {
-      "name": "5 Days in Marrakech",
+      "name": "5 jours à Marrakech",
       "destination": "Marrakech",
       "startDate": "15 Nov 2026",
       "dayCount": 5,
       "budget": 3000,
       "spent": 1250,
-      "days": [["bahia_palace", "jemaa_el_fnaa"], ["desert_quad_adventure"], ["majorelle_garden"]]
+      "days": [
+        [
+          "bahia_palace",
+          "jemaa_el_fnaa"
+        ],
+        [
+          "desert_quad_adventure"
+        ],
+        [
+          "majorelle_garden"
+        ]
+      ]
     },
     {
-      "name": "Art & Gardens Getaway",
+      "name": "Escapade art et jardins",
       "destination": "Marrakech",
       "startDate": "5 Sep 2026",
       "dayCount": 2,
       "budget": 1200,
       "spent": 220,
-      "days": [["majorelle_garden"], ["bahia_palace"]]
+      "days": [
+        [
+          "majorelle_garden"
+        ],
+        [
+          "bahia_palace"
+        ]
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "name": "Culture",
+      "image": "bahia_palace",
+      "selected": true
+    },
+    {
+      "name": "Gastronomie",
+      "image": "jemaa_elfnaa",
+      "selected": false
+    },
+    {
+      "name": "Nature",
+      "image": "akchour_hike",
+      "selected": true
+    },
+    {
+      "name": "Aventure",
+      "image": "desert_quad_adventure",
+      "selected": false
+    },
+    {
+      "name": "Shopping",
+      "image": "habous_quarter",
+      "selected": false
+    },
+    {
+      "name": "Détente",
+      "image": "majorelle_garden",
+      "selected": false
     }
   ]
 }

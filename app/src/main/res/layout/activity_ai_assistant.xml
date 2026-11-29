@@ -1,20 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA">
+    android:background="#F5F7FA"
+    android:orientation="vertical">
 
+    <!-- TOP BAR -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:navigationContentDescription="@string/ai_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="#102A43"
+        app:subtitle="@string/ai_subtitle"
+        app:subtitleCentered="true"
+        app:subtitleTextColor="#627D98"
+        app:title="@string/ai_title"
+        app:titleCentered="true"
+        app:titleTextColor="#102A43" />
+
+    <!-- CHAT -->
     <ScrollView
         android:id="@+id/scrollAiChat"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/layoutAiInputBar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_weight="1">
 
         <LinearLayout
             android:id="@+id/containerAiMessages"
@@ -23,174 +36,70 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageButton
-                    android:id="@+id/btnBackAi"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@android:color/transparent"
-                    android:contentDescription="Back"
-                    android:src="@android:drawable/ic_media_previous"
-                    app:tint="#102A43" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="MoroccoTrip AI"
-                    android:textColor="#102A43"
-                    android:textSize="26sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="48dp"
-                android:layout_marginTop="2dp"
-                android:text="Your travel assistant"
-                android:textColor="#627D98"
-                android:textSize="13sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="A local perspective, whenever you need it."
+                android:text="@string/ai_intro"
                 android:textColor="#627D98"
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrompt1"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/AiPromptButton"
                 android:layout_marginTop="14dp"
-                android:backgroundTint="#FFFFFF"
-                android:gravity="start|center_vertical"
-                android:text="What should I visit in Marrakech?"
-                android:textAllCaps="false"
-                android:textColor="#102A43"
-                android:textSize="13sp"
-                app:cornerRadius="12dp" />
+                android:text="@string/ai_prompt_1" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrompt2"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/AiPromptButton"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#FFFFFF"
-                android:gravity="start|center_vertical"
-                android:text="Find activities under 300 DH"
-                android:textAllCaps="false"
-                android:textColor="#102A43"
-                android:textSize="13sp"
-                app:cornerRadius="12dp" />
+                android:text="@string/ai_prompt_2" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrompt3"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/AiPromptButton"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#FFFFFF"
-                android:gravity="start|center_vertical"
-                android:text="Change my Day 2"
-                android:textAllCaps="false"
-                android:textColor="#102A43"
-                android:textSize="13sp"
-                app:cornerRadius="12dp" />
+                android:text="@string/ai_prompt_3" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrompt4"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/AiPromptButton"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#FFFFFF"
-                android:gravity="start|center_vertical"
-                android:text="Where can I eat Moroccan food?"
-                android:textAllCaps="false"
-                android:textColor="#102A43"
-                android:textSize="13sp"
-                app:cornerRadius="12dp" />
+                android:text="@string/ai_prompt_4" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPrompt5"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
+                style="@style/AiPromptButton"
                 android:layout_marginTop="8dp"
-                android:backgroundTint="#FFFFFF"
-                android:gravity="start|center_vertical"
-                android:text="What can I do near me?"
-                android:textAllCaps="false"
-                android:textColor="#102A43"
-                android:textSize="13sp"
-                app:cornerRadius="12dp" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginTop="18dp"
-                android:background="#102A43"
-                android:maxWidth="260dp"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:id="@+id/tvSampleUserMessage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Give me activities for tomorrow under 500 DH."
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="MoroccoTrip AI"
-                android:textColor="#102A43"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvAiReply"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Here are 3 activities that match your budget. Together, they cost 450 DH."
-                android:textColor="#627D98"
-                android:textSize="14sp" />
+                android:text="@string/ai_prompt_5" />
 
         </LinearLayout>
     </ScrollView>
 
+    <!-- INPUT BAR -->
     <LinearLayout
         android:id="@+id/layoutAiInputBar"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
 
         <EditText
             android:id="@+id/etAiMessage"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
+            android:autofillHints=""
             android:background="#FFFFFF"
-            android:hint="Ask about your trip..."
-            android:inputType="textCapSentences"
-            android:paddingHorizontal="16dp"
+            android:hint="@string/ai_input_hint"
+            android:imeOptions="actionSend"
+            android:inputType="text|textCapSentences"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:textColor="#102A43"
             android:textColorHint="#627D98"
             android:textSize="14sp" />
@@ -201,9 +110,9 @@
             android:layout_height="48dp"
             android:layout_marginStart="8dp"
             android:background="#102A43"
-            android:contentDescription="Send"
+            android:contentDescription="@string/ai_send"
             android:src="@android:drawable/ic_menu_send"
             app:tint="#FFFFFF" />
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
